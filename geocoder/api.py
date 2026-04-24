@@ -251,12 +251,12 @@ def yandex(location, **kwargs):
     :param ``location``: Your search location you want geocoded.
     :param ``maxRows``: (default=1) Max number of results to fetch
     :param ``lang``: Chose the following language:
-        > ru-RU — Russian (by default)
-        > uk-UA — Ukrainian
-        > be-BY — Belarusian
-        > en-US — American English
-        > en-BR — British English
-        > tr-TR — Turkish (only for maps of Turkey)
+        > ru-RU â€” Russian (by default)
+        > uk-UA â€” Ukrainian
+        > be-BY â€” Belarusian
+        > en-US â€” American English
+        > en-BR â€” British English
+        > tr-TR â€” Turkish (only for maps of Turkey)
     :param ``kind``: Type of toponym (only for reverse geocoding):
         > house - house or building
         > street - street
@@ -517,7 +517,7 @@ def postal(location, **kwargs):
     :param ``key``: (optional) use your own API Key from
                                CanadaPost Address Complete.
     """
-    return get(location, provider='canadapost', **kwargs)
+    pass
 
 
 def geonames(location, **kwargs):

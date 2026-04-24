@@ -10,7 +10,7 @@ class GoogleReverseResult(GoogleResult):
 
     @property
     def ok(self):
-        return bool(self.address)
+        pass
 
 
 class GoogleReverse(GoogleQuery):
@@ -30,10 +30,7 @@ class GoogleReverse(GoogleQuery):
     method = 'reverse'
 
     def _location_init(self, location, **kwargs):
-        return {
-            'latlng': str(Location(location)),
-            'sensor': 'false',
-        }
+        pass
 
 
 if __name__ == '__main__':

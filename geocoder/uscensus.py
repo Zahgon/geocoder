@@ -20,70 +20,67 @@ class USCensusResult(OneResult):
 
     @property
     def lat(self):
-        return self._coordinates.get('y')
+        pass
 
     @property
     def lng(self):
-        return self._coordinates.get('x')
+        pass
 
     @property
     def address(self):
-        return self.raw.get('matchedAddress')
+        pass
 
     @property
     def housenumber(self):
-        if self.address:
-            match = re.search('^\d+', self.address, re.UNICODE)
-            if match:
-                return match.group(0)
+        pass
 
     @property
     def fromhousenumber(self):
-        return self._address_components.get('fromAddress')
+        pass
 
     @property
     def tohousenumber(self):
-        return self._address_components.get('toAddress')
+        pass
 
     @property
     def streetname(self):
-        return self._address_components.get('streetName')
+        pass
 
     @property
     def prequalifier(self):
-        return self._address_components.get('preQualifier')
+        pass
 
     @property
     def predirection(self):
-        return self._address_components.get('preDirection')
+        pass
 
     @property
     def pretype(self):
-        return self._address_components.get('preType')
+        pass
 
     @property
     def suffixtype(self):
-        return self._address_components.get('suffixType')
+        pass
 
     @property
     def suffixdirection(self):
-        return self._address_components.get('suffixDirection')
+        pass
 
     @property
     def suffixqualifier(self):
-        return self._address_components.get('suffixQualifier')
+        pass
 
     @property
     def city(self):
-        return self._address_components.get('city')
+        pass
 
     @property
     def state(self):
-        return self._address_components.get('state')
+        pass
 
     @property
     def postal(self):
-        return self._address_components.get('zip')
+        pass
 
 
 class USCensusQuery(MultipleResultsQuery):
@@ -105,14 +102,10 @@ class USCensusQuery(MultipleResultsQuery):
     _KEY_MANDATORY = False
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'address': location,
-            'benchmark': kwargs.get('benchmark', '4'),
-            'format': 'json'
-        }
+        pass
 
     def _adapt_results(self, json_response):
-        return json_response['result']['addressMatches']
+        pass
 
 
 if __name__ == '__main__':

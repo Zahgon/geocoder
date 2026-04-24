@@ -22,63 +22,55 @@ class GeocodeFarmResult(OneResult):
 
     @property
     def lat(self):
-        lat = self._coordinates.get('latitude')
-        if lat:
-            return float(lat)
+        pass
 
     @property
     def lng(self):
-        lng = self._coordinates.get('longitude')
-        if lng:
-            return float(lng)
+        pass
 
     @property
     def accuracy(self):
-        return self.raw.get('accuracy')
+        pass
 
     @property
     def bbox(self):
-        south = self._boundaries.get('southwest_latitude')
-        west = self._boundaries.get('southwest_longitude')
-        north = self._boundaries.get('northeast_latitude')
-        east = self._boundaries.get('northeast_longitude')
-        return self._get_bbox(south, west, north, east)
+        pass
 
     @property
     def address(self):
-        return self.raw.get('formatted_address')
+        pass
 
     @property
     def housenumber(self):
-        return self._address.get('street_number')
+        pass
 
     @property
     def street(self):
-        return self._address.get('street_name')
+        pass
 
     @property
     def neighborhood(self):
-        return self._address.get('neighborhood')
+        pass
 
     @property
     def city(self):
-        return self._address.get('locality')
+        pass
 
     @property
     def county(self):
-        return self._address.get('admin_2')
+        pass
 
     @property
     def state(self):
-        return self._address.get('admin_1')
+        pass
 
     @property
     def country(self):
-        return self._address.get('country')
+        pass
 
     @property
     def postal(self):
-        return self._address.get('postal_code')
+        pass
 
     @property
     def elevation(self):
@@ -86,11 +78,11 @@ class GeocodeFarmResult(OneResult):
 
     @property
     def timezone_long(self):
-        return self._location_details.get('timezone_long')
+        pass
 
     @property
     def timezone_short(self):
-        return self._location_details.get('timezone_short')
+        pass
 
 
 class GeocodeFarmQuery(MultipleResultsQuery):
@@ -132,68 +124,48 @@ class GeocodeFarmQuery(MultipleResultsQuery):
         self.api_account = {}
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'addr': location,
-            'key': provider_key,
-            'lang': kwargs.get('lang', ''),
-            'country': kwargs.get('country', ''),
-            'count': kwargs.get('maxRows', 1),
-        }
+        pass
 
     def _catch_errors(self, json_response):
-        status = json_response['geocoding_results']['STATUS'].get('status')
-        if not status == 'SUCCESS':
-            self.error = status
-
-        return self.error
+        pass
 
     def _adapt_results(self, json_response):
-        return json_response['geocoding_results']['RESULTS']
+        pass
 
     def _parse_results(self, json_response):
-        super(GeocodeFarmQuery, self)._parse_results(json_response)
-
-        # store status and account details
-        self.api_status = json_response['geocoding_results']['STATUS']
-        self.api_account = json_response['geocoding_results']['ACCOUNT']
+        pass
 
     @property
     def access(self):
-        return self.api_status.get('access')
+        pass
 
     @property
     def address_provided(self):
-        return self.api_status.get('address_provided')
+        pass
 
     @property
     def ip_address(self):
-        return self.api_account.get('ip_address')
+        pass
 
     @property
     def distribution_license(self):
-        return self.api_account.get('distribution_license')
+        pass
 
     @property
     def usage_limit(self):
-        usage_limit = self.api_account.get('usage_limit')
-        if usage_limit:
-            return int(usage_limit)
+        pass
 
     @property
     def used_today(self):
-        used_today = self.api_account.get('used_today')
-        if used_today:
-            return int(used_today)
+        pass
 
     @property
     def used_total(self):
-        used_total = self.api_account.get('used_total')
-        if used_total:
-            return int(used_total)
+        pass
 
     @property
     def first_used(self):
-        return self.api_account.get('first_used')
+        pass
 
 
 if __name__ == '__main__':

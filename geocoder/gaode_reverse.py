@@ -14,54 +14,51 @@ class GaodeReverseResult(OneResult):
 
     @property
     def ok(self):
-        return bool(self.address)
+        pass
 
     @property
     def address(self):
-        return self.raw['formatted_address']
+        pass
 
     @property
     def country(self):
-        return self.raw['addressComponent']['country']
+        pass
 
     @property
     def province(self):
-        return self.raw['addressComponent']['province']
+        pass
 
     @property
     def state(self):
-        return self.raw['addressComponent']['province']
+        pass
 
     @property
     def city(self):
-        if len(self.raw['addressComponent']['city']) == 0:
-            return self.raw['addressComponent']['province']
-        else:
-            return self.raw['addressComponent']['city']
+        pass
 
     @property
     def district(self):
-        return self.raw['addressComponent']['district']
+        pass
 
     @property
     def street(self):
-        return self.raw['addressComponent']['streetNumber']['street']
+        pass
 
     @property
     def adcode(self):
-        return self.raw['addressComponent']['adcode']
+        pass
 
     @property
     def township(self):
-        return self.raw['addressComponent']['township']
+        pass
 
     @property
     def towncode(self):
-        return self.raw['addressComponent']['towncode']
+        pass
 
     @property
     def housenumber(self):
-        return self.raw['addressComponent']['streetNumber']['number']
+        pass
 
 
 class GaodeReverse(GaodeQuery):
@@ -89,15 +86,10 @@ class GaodeReverse(GaodeQuery):
     _RESULT_CLASS = GaodeReverseResult
 
     def _build_params(self, location, provider_key, **kwargs):
-        location = Location(location)
-        return {
-            'location': str(location.lng) + ',' + str(location.lat),
-            'output': 'json',
-            'key': provider_key,
-        }
+        pass
 
     def _adapt_results(self, json_response):
-        return [json_response['regeocode']]
+        pass
 
 
 if __name__ == '__main__':

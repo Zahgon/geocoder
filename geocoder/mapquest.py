@@ -12,52 +12,47 @@ class MapquestResult(OneResult):
 
     @property
     def lat(self):
-        return self.raw.get('latLng', {}).get('lat')
+        pass
 
     @property
     def lng(self):
-        return self.raw.get('latLng', {}).get('lng')
+        pass
 
     @property
     def street(self):
-        return self.raw.get('street')
+        pass
 
     @property
     def address(self):
-        if self.street:
-            return self.street
-        elif self.city:
-            return self.city
-        elif self.country:
-            return self.country
+        pass
 
     @property
     def quality(self):
-        return self.raw.get('geocodeQuality')
+        pass
 
     @property
     def postal(self):
-        return self.raw.get('postalCode')
+        pass
 
     @property
     def neighborhood(self):
-        return self.raw.get('adminArea6')
+        pass
 
     @property
     def city(self):
-        return self.raw.get('adminArea5')
+        pass
 
     @property
     def county(self):
-        return self.raw.get('adminArea4')
+        pass
 
     @property
     def state(self):
-        return self.raw.get('adminArea3')
+        pass
 
     @property
     def country(self):
-        return self.raw.get('adminArea1')
+        pass
 
 
 class MapquestQuery(MultipleResultsQuery):
@@ -81,43 +76,16 @@ class MapquestQuery(MultipleResultsQuery):
     _KEY = mapquest_key
 
     def _build_headers(self, provider_key, **kwargs):
-        return {
-            'referer': 'http://www.mapquestapi.com/geocoding/',
-            'host': 'www.mapquestapi.com',
-        }
+        pass
 
     def _build_params(self, location, provider_key, **kwargs):
-        params = {
-            'key': provider_key,
-            'location': location,
-            'maxResults': kwargs.get("maxRows", 1),
-            'outFormat': 'json',
-        }
-
-        bbox = kwargs.get('bbox')
-        if bbox:
-            bbox = BBox(bbox=bbox)
-            params['boundingBox'] = u'{north},{west},{south},{east}'.format(
-                west=bbox.west,
-                east=bbox.east,
-                south=bbox.south,
-                north=bbox.north
-            )
-
-        return params
+        pass
 
     def _catch_errors(self, json_response):
-        if b'The AppKey submitted with this request is invalid' in json_response:
-            self.error = 'MapQuest API Key invalid'
-
-        return self.error
+        pass
 
     def _adapt_results(self, json_response):
-        results = json_response.get('results', [])
-        if results:
-            return results[0]['locations']
-
-        return []
+        pass
 
 
 if __name__ == '__main__':

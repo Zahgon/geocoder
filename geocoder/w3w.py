@@ -12,23 +12,19 @@ class W3WResult(OneResult):
 
     @property
     def lat(self):
-        position = self.raw.get('geometry')
-        if position:
-            return position['lat']
+        pass
 
     @property
     def lng(self):
-        position = self.raw.get('geometry')
-        if position:
-            return position['lng']
+        pass
 
     @property
     def language(self):
-        return self.raw.get('language')
+        pass
 
     @property
     def words(self):
-        return self.raw.get('words')
+        pass
 
 
 class W3WQuery(MultipleResultsQuery):
@@ -62,13 +58,10 @@ class W3WQuery(MultipleResultsQuery):
     _KEY = w3w_key
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'addr': location,
-            'key': provider_key,
-        }
+        pass
 
     def _adapt_results(self, json_response):
-        return [json_response]
+        pass
 
 if __name__ == '__main__':
     logging.basicConfig(level=logging.INFO)

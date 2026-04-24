@@ -11,64 +11,55 @@ class YahooResult(OneResult):
 
     @property
     def lat(self):
-        return self.raw.get('latitude')
+        pass
 
     @property
     def lng(self):
-        return self.raw.get('longitude')
+        pass
 
     @property
     def address(self):
-        line1 = self.raw.get('line1')
-        line2 = self.raw.get('line2')
-        if line1:
-            return ', '.join([line1, line2])
-        else:
-            return line2
+        pass
 
     @property
     def housenumber(self):
-        return self.raw.get('house')
+        pass
 
     @property
     def street(self):
-        return self.raw.get('street')
+        pass
 
     @property
     def neighborhood(self):
-        return self.raw.get('neighborhood')
+        pass
 
     @property
     def city(self):
-        return self.raw.get('city')
+        pass
 
     @property
     def county(self):
-        return self.raw.get('county')
+        pass
 
     @property
     def state(self):
-        return self.raw.get('state')
+        pass
 
     @property
     def country(self):
-        return self.raw.get('country')
+        pass
 
     @property
     def hash(self):
-        return self.raw.get('hash')
+        pass
 
     @property
     def quality(self):
-        return self.raw.get('addressMatchType')
+        pass
 
     @property
     def postal(self):
-        postal = self.raw.get('postal')
-        if postal:
-            return postal
-        else:
-            return self.raw.get('uzip')
+        pass
 
 
 class YahooQuery(MultipleResultsQuery):
@@ -91,22 +82,13 @@ class YahooQuery(MultipleResultsQuery):
     _KEY_MANDATORY = False
 
     def _build_params(self, location, provider_key, **kwargs):
-        return{
-            'q': location,
-            'flags': 'J',
-            'locale': kwargs.get('locale', 'en-CA'),
-        }
+        pass
 
     def _catch_errors(self, json_response):
-        status = json_response['statusDescription']
-        if status:
-            if not status == 'OK':
-                self.error = status
-
-        return self.error
+        pass
 
     def _adapt_results(self, json_response):
-        return [json_response['Result']]
+        pass
 
 
 if __name__ == '__main__':

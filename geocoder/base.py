@@ -18,10 +18,10 @@ if is_python2:
     from urlparse import urlparse
 
     class MutableSequence(object):
-        def index(self, v, **kwargs): return self._list.index(v, **kwargs) # noqa
-        def count(self, v): return self._list.count(v) # noqa
+        pass
+        pass
         def pop(self, i=-1): return self._list.pop(i) # noqa
-        def remove(self, v): self._list.remove(v) # noqa
+        pass
         def __iter__(self): return iter(self._list) # noqa
         def __contains__(self, v): return self._list.__contains__(v) # noqa
         def __eq__(self, other): return self._list == other # noqa
@@ -66,42 +66,42 @@ class OneResult(object):
 
     # Essential attributes for Quality Control
     @property                        # noqa
-    def lat(self): return ''         # noqa
+    pass
 
     @property                        # noqa
-    def lng(self): return ''         # noqa
+    pass
 
     @property                        # noqa
-    def accuracy(self): return ''    # noqa
+    pass
 
     @property                        # noqa
-    def quality(self): return ''     # noqa
+    pass
 
     # Bounding Box attributes
     @property                        # noqa
-    def bbox(self): return {}        # noqa
+    pass
 
     # Essential attributes for Street Address
     @property                        # noqa
-    def address(self): return ''     # noqa
+    pass
 
     @property                        # noqa
-    def housenumber(self): return ''  # noqa
+    pass
 
     @property                        # noqa
-    def street(self): return ''      # noqa
+    pass
 
     @property                        # noqa
-    def city(self): return ''        # noqa
+    pass
 
     @property                        # noqa
-    def state(self): return ''       # noqa
+    pass
 
     @property                        # noqa
-    def country(self): return ''     # noqa
+    pass
 
     @property                        # noqa
-    def postal(self): return ''      # noqa
+    pass
 
     def __repr__(self):
         """ Display [address] if available; [lat,lng] otherwise"""
@@ -116,26 +116,15 @@ class OneResult(object):
 
             The final result is stored in self.json
         """
-        for key in dir(self):
-            if not key.startswith('_') and key not in self._TO_EXCLUDE:
-                self.fieldnames.append(key)
-                value = getattr(self, key)
-                if value:
-                    self.json[key] = value
-        # Add OK attribute even if value is "False"
-        self.json['ok'] = self.ok
+        pass
 
     @property
     def ok(self):
-        return bool(self.lng and self.lat)
+        pass
 
     @property
     def status(self):
-        if self.ok:
-            return 'OK'
-        if not self.address:
-            return 'ERROR - No results found'
-        return 'ERROR - No Geometry'
+        pass
 
     def debug(self, verbose=True):
         with StringIO() as output:
@@ -179,54 +168,15 @@ class OneResult(object):
             return [osm_count, fields_count]
 
     def _get_bbox(self, south, west, north, east):
-        if all([south, east, north, west]):
-            # South Latitude, West Longitude, North Latitude, East Longitude
-            self.south = float(south)
-            self.west = float(west)
-            self.north = float(north)
-            self.east = float(east)
-
-            # Bounding Box Corners
-            self.northeast = [self.north, self.east]
-            self.northwest = [self.north, self.west]
-            self.southwest = [self.south, self.west]
-            self.southeast = [self.south, self.east]
-
-            # GeoJSON bbox
-            self.westsouth = [self.west, self.south]
-            self.eastnorth = [self.east, self.north]
-
-            return dict(northeast=self.northeast, southwest=self.southwest)
-        return {}
+        pass
 
     @property
     def confidence(self):
-        if self.bbox:
-            # Units are measured in Kilometers
-            distance = Distance(self.northeast, self.southwest, units='km')
-            for score, maximum in [(10, 0.25),
-                                   (9, 0.5),
-                                   (8, 1),
-                                   (7, 5),
-                                   (6, 7.5),
-                                   (5, 10),
-                                   (4, 15),
-                                   (3, 20),
-                                   (2, 25)]:
-                if distance < maximum:
-                    return score
-                if distance >= 25:
-                    return 1
-        # Cannot determine score
-        return 0
+        pass
 
     @property
     def geometry(self):
-        if self.ok:
-            return {
-                'type': 'Point',
-                'coordinates': [self.x, self.y]}
-        return {}
+        pass
 
     @property
     def osm(self):
@@ -253,62 +203,47 @@ class OneResult(object):
 
     @property
     def geojson(self):
-        feature = {
-            'type': 'Feature',
-            'properties': self.json,
-        }
-        if self.bbox:
-            feature['bbox'] = [self.west, self.south, self.east, self.north]
-            feature['properties']['bbox'] = feature['bbox']
-        if self.geometry:
-            feature['geometry'] = self.geometry
-        return feature
+        pass
 
     @property
     def wkt(self):
-        if self.ok:
-            return 'POINT({x} {y})'.format(x=self.x, y=self.y)
-        return ''
+        pass
 
     @property
     def xy(self):
-        if self.ok:
-            return [self.lng, self.lat]
-        return []
+        pass
 
     @property
     def latlng(self):
-        if self.ok:
-            return [self.lat, self.lng]
-        return []
+        pass
 
     @property
     def y(self):
-        return self.lat
+        pass
 
     @property
     def x(self):
-        return self.lng
+        pass
 
     @property
     def locality(self):
-        return self.city
+        pass
 
     @property
     def province(self):
-        return self.state
+        pass
 
     @property
     def street_number(self):
-        return self.housenumber
+        pass
 
     @property
     def road(self):
-        return self.street
+        pass
 
     @property
     def route(self):
-        return self.street
+        pass
 
 
 class MultipleResultsQuery(MutableSequence):
@@ -335,27 +270,16 @@ class MultipleResultsQuery(MutableSequence):
         """ Helper function to validate that URLs are well formed, i.e that it contains a valid
             protocol and a valid domain. It does not actually check if the URL exists
         """
-        try:
-            parsed = urlparse(url)
-            mandatory_parts = [parsed.scheme, parsed.netloc]
-            return all(mandatory_parts)
-        except:
-            return False
+        pass
 
     @classmethod
     def _is_valid_result_class(cls):
-        return issubclass(cls._RESULT_CLASS, OneResult)
+        pass
 
     @classmethod
     def _get_api_key(cls, key=None):
         # Retrieves API Key from method argument first, then from Environment variables
-        key = key or cls._KEY
-
-        # raise exception if not valid key found
-        if not key and cls._KEY_MANDATORY:
-            raise ValueError('Provide API Key')
-
-        return key
+        pass
 
     def __init__(self, location, **kwargs):
         super(MultipleResultsQuery, self).__init__()
@@ -422,10 +346,10 @@ class MultipleResultsQuery(MutableSequence):
         return len(self._list)
 
     def insert(self, index, value):
-        self._list.insert(index, value)
+        pass
 
     def add(self, value):
-        self._list.append(value)
+        pass
 
     def __repr__(self):
         base_repr = u'<[{0}] {1} - {2} {{0}}>'.format(
@@ -442,11 +366,11 @@ class MultipleResultsQuery(MutableSequence):
 
     def _build_headers(self, provider_key, **kwargs):
         """Will be overridden according to the targetted web service"""
-        return {}
+        pass
 
     def _build_params(self, location, provider_key, **kwargs):
         """Will be overridden according to the targetted web service"""
-        return {}
+        pass
 
     def _before_initialize(self, location, **kwargs):
         """Can be overridden to finalize setup before the query"""
@@ -454,15 +378,7 @@ class MultipleResultsQuery(MutableSequence):
 
     def _initialize(self):
         # query URL and get valid JSON (also stored in self.json)
-        json_response = self._connect()
-
-        # catch errors
-        has_error = self._catch_errors(
-            json_response) if json_response else True
-
-        # creates instances for results
-        if not has_error:
-            self._parse_results(json_response)
+        pass
 
     def _connect(self):
         """ - Query self.url (validated cls._URL)
@@ -472,48 +388,17 @@ class MultipleResultsQuery(MutableSequence):
                  returns the content of the response as a JSON object
                  This object will be passed to self._parse_json_response
         """
-        self.status_code = 'Unknown'
-
-        try:
-            # make request and get response
-            self.response = response = self.rate_limited_get(
-                self.url,
-                params=self.params,
-                headers=self.headers,
-                timeout=self.timeout,
-                proxies=self.proxies
-            )
-
-            # check that response is ok
-            self.status_code = response.status_code
-            response.raise_for_status()
-
-            # rely on json method to get non-empty well formatted JSON
-            json_response = response.json()
-            self.url = response.url
-            LOGGER.info("Requested %s", self.url)
-
-        except requests.exceptions.RequestException as err:
-            # store real status code and error
-            self.error = u'ERROR - {}'.format(str(err))
-            LOGGER.error("Status code %s from %s: %s",
-                         self.status_code, self.url, self.error)
-
-            # return False
-            return False
-
-        # return response within its JSON format
-        return json_response
+        pass
 
     def rate_limited_get(self, url, **kwargs):
         """ By default, simply wraps a session.get request"""
-        return self.session.get(url, **kwargs)
+        pass
 
     def _adapt_results(self, json_response):
         """ Allow children classes to format json_response into an array of objects
             OVERRIDE TO FETCH the correct array of objects when necessary
         """
-        return json_response
+        pass
 
     def _parse_results(self, json_response):
         """ Creates instances of self.one_result (validated cls._RESULT_CLASS)
@@ -521,39 +406,23 @@ class MultipleResultsQuery(MutableSequence):
 
             params: array of objects (dictionnaries)
         """
-        for json_dict in self._adapt_results(json_response):
-            self.add(self.one_result(json_dict))
-
-        # set default result to use for delegation
-        self.current_result = len(self) > 0 and self[0]
+        pass
 
     def _catch_errors(self, json_response):
         """ Checks the JSON returned from the provider and flag errors if necessary"""
-        return self.error
+        pass
 
     @property
     def ok(self):
-        return len(self) > 0
+        pass
 
     @property
     def status(self):
-        if self.ok:
-            return 'OK'
-        elif self.error:
-            return self.error
-        elif len(self) == 0:
-            return 'ERROR - No results found'
-        else:
-            return 'ERROR - Unhandled Exception'
+        pass
 
     @property
     def geojson(self):
-        geojson_results = [result.geojson for result in self]
-        features = {
-            'type': 'FeatureCollection',
-            'features': geojson_results
-        }
-        return features
+        pass
 
     def debug(self, verbose=True):
         with StringIO() as output:
@@ -586,7 +455,7 @@ class MultipleResultsQuery(MutableSequence):
         """ change the result used to delegate the calls to. The provided index should be in the
             range of results, otherwise it will raise an exception
         """
-        self.current_result = self[index]
+        pass
 
     def __getattr__(self, name):
         """ Called when an attribute lookup has not found the attribute in the usual places (i.e.

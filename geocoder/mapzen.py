@@ -22,55 +22,55 @@ class MapzenResult(OneResult):
 
     @property
     def lat(self):
-        return self._geometry['coordinates'][1]
+        pass
 
     @property
     def lng(self):
-        return self._geometry['coordinates'][0]
+        pass
 
     @property
     def bbox(self):
-        return BBox.factory(self.latlng).as_dict
+        pass
 
     @property
     def address(self):
-        return self._properties.get('label')
+        pass
 
     @property
     def housenumber(self):
-        return self._properties.get('housenumber')
+        pass
 
     @property
     def street(self):
-        return self._properties.get('street')
+        pass
 
     @property
     def neighbourhood(self):
-        return self._properties.get('neighbourhood')
+        pass
 
     @property
     def city(self):
-        return self._properties.get('locality')
+        pass
 
     @property
     def state(self):
-        return self._properties.get('region')
+        pass
 
     @property
     def country(self):
-        return self._properties.get('country')
+        pass
 
     @property
     def postal(self):
-        return self._properties.get('postalcode')
+        pass
 
     @property
     def gid(self):
-        return self._properties.get('gid')
+        pass
 
     @property
     def id(self):
-        return self._properties.get('id')
+        pass
 
 
 class MapzenQuery(MultipleResultsQuery):
@@ -93,14 +93,10 @@ class MapzenQuery(MultipleResultsQuery):
         raise DeprecationWarning('MapZen shut down as of January 2018: https://mapzen.com/blog/shutdown')
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'text': location,
-            'api_key': provider_key,
-            'size': kwargs.get('maxRows', 1)
-        }
+        pass
 
     def _adapt_results(self, json_response):
-        return json_response['features']
+        pass
 
 
 if __name__ == '__main__':

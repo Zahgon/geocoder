@@ -23,15 +23,7 @@ class LocationIQQuery(OsmQuery):
     _KEY_MANDATORY = True
 
     def _build_params(self, location, provider_key, **kwargs):
-        if 'limit' in kwargs:
-            kwargs['maxRows'] = kwargs['limit']
-        return {
-            'key': provider_key,
-            'q': location,
-            'format': 'json',
-            'addressdetails': 1,
-            'limit': kwargs.get('maxRows', 1),
-        }
+        pass
 
 
 if __name__ == '__main__':

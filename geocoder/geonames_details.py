@@ -8,88 +8,75 @@ class GeonamesFullResult(GeonamesResult):
 
     @property
     def continent(self):
-        return self.raw.get('continentCode', "")
+        pass
 
     @property
     def country_geonames_id(self):
-        return self.raw.get('countryId', 0)
+        pass
 
     @property
     def state_geonames_id(self):
-        return self.raw.get('adminId1', 0)
+        pass
 
     @property
     def admin2(self):
-        return self.raw.get('adminName2', "")
+        pass
 
     @property
     def admin2_geonames_id(self):
-        return self.raw.get('adminId2', "")
+        pass
 
     @property
     def admin3(self):
-        return self.raw.get('adminName3', "")
+        pass
 
     @property
     def admin3_geonames_id(self):
-        return self.raw.get('adminId3', "")
+        pass
 
     @property
     def admin4(self):
-        return self.raw.get('adminName4', "")
+        pass
 
     @property
     def admin4_geonames_id(self):
-        return self.raw.get('adminId4', "")
+        pass
 
     @property
     def admin5(self):
-        return self.raw.get('adminName5', "")
+        pass
 
     @property
     def admin5_geonames_id(self):
-        return self.raw.get('adminId5', "")
+        pass
 
     @property
     def srtm3(self):
-        return self.raw.get('srtm3', 0)
+        pass
 
     @property
     def wikipedia(self):
-        return self.raw.get('wikipediaURL', "")
+        pass
 
     @property
     def timeZoneId(self):
-        timezone = self.raw.get('timezone')
-        if timezone:
-            return timezone.get('timeZoneId')
+        pass
 
     @property
     def timeZoneName(self):
-        timezone = self.raw.get('timezone')
-        if timezone:
-            return timezone.get('timeZoneId')
+        pass
 
     @property
     def rawOffset(self):
-        timezone = self.raw.get('timezone')
-        if timezone:
-            return timezone.get('gmtOffset')
+        pass
 
     @property
     def dstOffset(self):
-        timezone = self.raw.get('timezone')
-        if timezone:
-            return timezone.get('dstOffset')
+        pass
 
     @property
     def bbox(self):
-        bbox = self.raw.get('bbox', {})
-        south = bbox.get('south')
-        west = bbox.get('west')
-        north = bbox.get('north')
-        east = bbox.get('east')
-        return self._get_bbox(south, west, north, east)
+        pass
 
 
 class GeonamesDetails(GeonamesQuery):
@@ -105,16 +92,12 @@ class GeonamesDetails(GeonamesQuery):
 
     def _build_params(self, location, provider_key, **kwargs):
         """Will be overridden according to the targetted web service"""
-        return {
-            'geonameId': location,
-            'username': provider_key,
-            'style': 'full'
-        }
+        pass
 
     def _adapt_results(self, json_response):
         # the returned JSON contains the object.
         # Need to wrap it into an array
-        return [json_response]
+        pass
 
 
 if __name__ == '__main__':

@@ -19,77 +19,62 @@ class BingResult(OneResult):
 
     @property
     def lat(self):
-        coord = self._point['coordinates']
-        if coord:
-            return coord[0]
+        pass
 
     @property
     def lng(self):
-        coord = self._point['coordinates']
-        if coord:
-            return coord[1]
+        pass
 
     @property
     def address(self):
-        return self._address.get('formattedAddress')
+        pass
 
     @property
     def housenumber(self):
-        if self.street:
-            expression = r'\d+'
-            pattern = re.compile(expression)
-            match = pattern.search(self.street, re.UNICODE)
-            if match:
-                return match.group(0)
+        pass
 
     @property
     def street(self):
-        return self._address.get('addressLine')
+        pass
 
     @property
     def neighborhood(self):
-        return self._address.get('neighborhood')
+        pass
 
     @property
     def city(self):
-        return self._address.get('locality')
+        pass
 
     @property
     def state(self):
-        return self._address.get('adminDistrict')
+        pass
 
     @property
     def country(self):
-        return self._address.get('countryRegion')
+        pass
 
     @property
     def quality(self):
-        return self.raw.get('entityType')
+        pass
 
     @property
     def accuracy(self):
-        return self.raw.get('calculationMethod')
+        pass
 
     @property
     def postal(self):
-        return self._address.get('postalCode')
+        pass
 
     @property
     def bbox(self):
-        _bbox = self.raw.get('bbox')
-        if _bbox:
-            south = _bbox[0]
-            north = _bbox[2]
-            west = _bbox[1]
-            east = _bbox[3]
-            return self._get_bbox(south, west, north, east)
+        pass
 
 
 class BingQuery(MultipleResultsQuery):
     """
     Bing Maps REST Services
     =======================
-    The Bing™ Maps REST Services Application Programming Interface (API)
+    The Bingâ„¢ Maps REST Services Application Programming Interface (API)
     provides a Representational State Transfer (REST) interface to
     perform tasks such as creating a static map with pushpins, geocoding
     an address, retrieving imagery metadata, or creating a route.
@@ -110,33 +95,17 @@ class BingQuery(MultipleResultsQuery):
     _KEY = bing_key
 
     def _build_headers(self, provider_key, **kwargs):
-        return {
-            'Referer': "http://addxy.com/",
-            'User-agent': 'Mozilla/5.0'
-        }
+        pass
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'q': location,
-            'o': 'json',
-            'inclnb': 1,
-            'key': provider_key,
-            'maxResults': kwargs.get('maxRows', 1)
-        }
+        pass
 
     def _catch_errors(self, json_response):
-        status = json_response['statusDescription']
-        if not status == 'OK':
-            self.error = status
-
-        return self.error
+        pass
 
     def _adapt_results(self, json_response):
         # extract the array of JSON objects
-        sets = json_response['resourceSets']
-        if sets:
-            return sets[0]['resources']
-        return []
+        pass
 
 
 class BingQueryDetail(MultipleResultsQuery):
@@ -148,31 +117,14 @@ class BingQueryDetail(MultipleResultsQuery):
     _KEY = bing_key
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'adminDistrict': kwargs.get('adminDistrict'),
-            'countryRegion': kwargs.get('countryRegion'),
-            'locality': kwargs.get('locality'),
-            'postalCode': kwargs.get('countryRegion'),
-            'addressLine': kwargs.get('addressLine', location),
-            'o': 'json',
-            'inclnb': 1,
-            'key': provider_key,
-            'maxResults': kwargs.get('maxRows', 1)
-        }
+        pass
 
     def _catch_errors(self, json_response):
-        status = json_response['statusDescription']
-        if not status == 'OK':
-            self.error = status
-
-        return self.error
+        pass
 
     def _adapt_results(self, json_response):
         # extract the array of JSON objects
-        sets = json_response['resourceSets']
-        if sets:
-            return sets[0]['resources']
-        return []
+        pass
 
 
 if __name__ == '__main__':

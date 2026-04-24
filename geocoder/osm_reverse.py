@@ -21,15 +21,7 @@ class OsmReverse(OsmQuery):
     method = 'reverse'
 
     def _build_params(self, location, provider_key, **kwargs):
-        params = {
-            'q': str(Location(location)),
-            'format': 'jsonv2',
-            'addressdetails': 1,
-            'limit': kwargs.get('limit', 1)
-        }
-        if('lang_code' in kwargs):
-            params['accept-language'] = kwargs.get('lang_code')
-        return params
+        pass
 
 
 if __name__ == '__main__':

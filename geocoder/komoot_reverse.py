@@ -13,7 +13,7 @@ class KomootReverseResult(KomootResult):
 
     @property
     def ok(self):
-        return bool(self.address)
+        pass
 
 
 class KomootReverse(KomootQuery):
@@ -32,11 +32,7 @@ class KomootReverse(KomootQuery):
     _RESULT_CLASS = KomootReverseResult
 
     def _build_params(self, location, provider_key, **kwargs):
-        location = Location(location)
-        return {
-            'lat': location.lat,
-            'lon': location.lng,
-        }
+        pass
 
 
 if __name__ == '__main__':

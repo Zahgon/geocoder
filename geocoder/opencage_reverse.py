@@ -13,7 +13,7 @@ class OpenCageReverseResult(OpenCageResult):
 
     @property
     def ok(self):
-        return bool(self.address)
+        pass
 
 
 class OpenCageReverse(OpenCageQuery):
@@ -37,11 +37,7 @@ class OpenCageReverse(OpenCageQuery):
     _RESULT_CLASS = OpenCageReverseResult
 
     def _build_params(self, location, provider_key, **kwargs):
-        location = Location(location)
-        return {
-            'query': location,
-            'key': provider_key,
-        }
+        pass
 
 if __name__ == '__main__':
     logging.basicConfig(level=logging.INFO)

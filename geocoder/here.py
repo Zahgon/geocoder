@@ -25,67 +25,63 @@ class HereResult(OneResult):
 
     @property
     def lat(self):
-        return self._display_position.get('Latitude')
+        pass
 
     @property
     def lng(self):
-        return self._display_position.get('Longitude')
+        pass
 
     @property
     def address(self):
-        return self._address.get('Label')
+        pass
 
     @property
     def postal(self):
-        return self._address.get('PostalCode')
+        pass
 
     @property
     def housenumber(self):
-        return self._address.get('HouseNumber')
+        pass
 
     @property
     def street(self):
-        return self._address.get('Street')
+        pass
 
     @property
     def neighborhood(self):
-        return self.district
+        pass
 
     @property
     def district(self):
-        return self._address.get('District')
+        pass
 
     @property
     def city(self):
-        return self._address.get('City')
+        pass
 
     @property
     def county(self):
-        return self._address.get('County')
+        pass
 
     @property
     def state(self):
-        return self._address.get('State')
+        pass
 
     @property
     def country(self):
-        return self._address.get('Country')
+        pass
 
     @property
     def quality(self):
-        return self.raw.get('MatchLevel')
+        pass
 
     @property
     def accuracy(self):
-        return self.raw.get('MatchType')
+        pass
 
     @property
     def bbox(self):
-        south = self._mapview['BottomRight'].get('Latitude')
-        north = self._mapview['TopLeft'].get('Latitude')
-        west = self._mapview['TopLeft'].get('Longitude')
-        east = self._mapview['BottomRight'].get('Longitude')
-        return self._get_bbox(south, west, north, east)
+        pass
 
 
 class HereQuery(MultipleResultsQuery):
@@ -114,50 +110,14 @@ class HereQuery(MultipleResultsQuery):
 
     def _build_params(self, location, provider_key, **kwargs):
         # HERE Credentials
-        app_id = kwargs.get('app_id', here_app_id)
-        app_code = kwargs.get('app_code', here_app_code)
-        if not bool(app_id and app_code):
-            raise ValueError("Provide app_id & app_code")
-
-        # URL Params
-        params = {
-            'searchtext': location,
-            'app_id': app_id,
-            'app_code': app_code,
-            'gen': 9,
-            'maxresults': kwargs.get('maxRows', 1),
-            'language': kwargs.get('language', 'en'),
-        }
-
-        # bounding box if present
-        bbox = kwargs.get('bbox')
-        if bbox:
-            bbox = BBox(bbox=bbox)
-            # do not forget to convert bbox to mapbox expectations...
-            params['bbox'] = u'{north},{west};{south},{east}'.format(
-                west=bbox.west,
-                east=bbox.east,
-                south=bbox.south,
-                north=bbox.north
-            )
-
-        for value in self.qualified_address:
-            if kwargs.get(value) is not None:
-                params[value] = kwargs.get(value)
-
-        return params
+        pass
 
     def _catch_errors(self, json_response):
-        status = json_response.get('type')
-        if not status == 'OK':
-            self.error = status
-
-        return self.error
+        pass
 
     def _adapt_results(self, json_response):
         # Build intial Tree with results
-        return [item['Location']
-                for item in json_response['Response']['View'][0]['Result']]
+        pass
 
 
 if __name__ == '__main__':

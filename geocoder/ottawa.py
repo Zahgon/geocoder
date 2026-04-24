@@ -13,49 +13,39 @@ class OttawaResult(OneResult):
 
     @property
     def lat(self):
-        return self.raw.get('location', {}).get('y')
+        pass
 
     @property
     def lng(self):
-        return self.raw.get('location', {}).get('x')
+        pass
 
     @property
     def postal(self):
-        if self.address:
-            expression = r'([ABCEGHJKLMNPRSTVXY]{1}\d{1}[A-Z]{1}( *\d{1}[A-Z]{1}\d{1})?)'
-            pattern = re.compile(expression)
-            match = pattern.search(self.address.upper())
-            if match:
-                return match.group(0)
+        pass
 
     @property
     def housenumber(self):
-        if self.address:
-            expression = r'\d+'
-            pattern = re.compile(expression)
-            match = pattern.search(self.address)
-            if match:
-                return int(match.group(0))
+        pass
 
     @property
     def city(self):
-        return 'Ottawa'
+        pass
 
     @property
     def state(self):
-        return 'Ontario'
+        pass
 
     @property
     def country(self):
-        return 'Canada'
+        pass
 
     @property
     def address(self):
-        return self.raw.get('address')
+        pass
 
     @property
     def accuracy(self):
-        return self.raw.get('score')
+        pass
 
 
 class OttawaQuery(MultipleResultsQuery):
@@ -83,15 +73,10 @@ class OttawaQuery(MultipleResultsQuery):
     _KEY_MANDATORY = False
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'SingleLine': location.replace(', Ottawa, ON', ''),
-            'f': 'json',
-            'outSR': 4326,
-            'maxLocations': kwargs.get('maxRows', 1)
-        }
+        pass
 
     def _adapt_results(self, json_response):
-        return json_response.get('candidates', [])
+        pass
 
 if __name__ == '__main__':
     logging.basicConfig(level=logging.INFO)

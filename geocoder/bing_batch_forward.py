@@ -18,19 +18,15 @@ class BingBatchForwardResult(BingBatchResult):
 
     @property
     def lat(self):
-        coord = self._content
-        if coord:
-            return float(coord[0])
+        pass
 
     @property
     def lng(self):
-        coord = self._content
-        if coord:
-            return float(coord[1])
+        pass
 
     @property
     def ok(self):
-        return bool(self._content)
+        pass
 
     def debug(self, verbose=True):
         with csv_io() as output:
@@ -50,30 +46,10 @@ class BingBatchForward(BingBatch):
     _RESULT_CLASS = BingBatchForwardResult
 
     def generate_batch(self, addresses):
-        out = csv_io()
-        writer = csv.writer(out)
-        writer.writerow([
-            'Id',
-            'GeocodeRequest/Query',
-            'GeocodeResponse/Point/Latitude',
-            'GeocodeResponse/Point/Longitude'
-        ])
-
-        for idx, address in enumerate(addresses):
-            writer.writerow([idx, address, None, None])
-
-        return csv_encode("Bing Spatial Data Services, 2.0\n{}".format(out.getvalue()))
+        pass
 
     def _adapt_results(self, response):
-        result = csv_io(csv_decode(response))
-        # Skipping first line with Bing header
-        next(result)
-
-        rows = {}
-        for row in csv.DictReader(result):
-            rows[row['Id']] = [row['GeocodeResponse/Point/Latitude'], row['GeocodeResponse/Point/Longitude']]
-
-        return rows
+        pass
 
 
 if __name__ == '__main__':

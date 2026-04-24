@@ -13,51 +13,51 @@ class GaodeResult(OneResult):
 
     @property
     def lat(self):
-        return float(self.raw.get('location', '0,0').replace("'", '').split(',')[1])
+        pass
 
     @property
     def lng(self):
-        return float(self.raw.get('location', '0,0').replace("'", '').split(',')[0])
+        pass
 
     @property
     def quality(self):
-        return self.raw.get('level')
+        pass
 
     @property
     def address(self):
-        return self.raw.get('formatted_address')
+        pass
 
     @property
     def country(self):
-        return '中国'
+        pass
 
     @property
     def province(self):
-        return self.raw.get('province')
+        pass
 
     @property
     def state(self):
-        return self.raw.get('province')
+        pass
 
     @property
     def city(self):
-        return self.raw.get('city')
+        pass
 
     @property
     def district(self):
-        return self.raw.get('district')
+        pass
 
     @property
     def street(self):
-        return self.raw.get('street')
+        pass
 
     @property
     def adcode(self):
-        return self.raw.get('adcode')
+        pass
 
     @property
     def housenumber(self):
-        return self.raw.get('number')
+        pass
 
 
 class GaodeQuery(MultipleResultsQuery):
@@ -85,20 +85,16 @@ class GaodeQuery(MultipleResultsQuery):
     _KEY = gaode_key
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'address': location,
-            'output': 'JSON',
-            'key': provider_key,
-        }
+        pass
 
     def _build_headers(self, provider_key, **kwargs):
-        return {'Referer': kwargs.get('referer', '')}
+        pass
 
     def _adapt_results(self, json_response):
-        return json_response['geocodes']
+        pass
 
 
 if __name__ == '__main__':
     logging.basicConfig(level=logging.INFO)
-    g = GaodeQuery('将台路')
+    g = GaodeQuery('å°†å�°è·¯')
     g.debug()

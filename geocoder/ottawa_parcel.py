@@ -11,11 +11,11 @@ class OttawaParcelIdResult(OneResult):
 
     @property
     def ok(self):
-        return bool(self.address_id)
+        pass
 
     @property
     def address_id(self):
-        return self.raw.get('attributes', {}).get('PI Municipal Address ID')
+        pass
 
 
 class OttawaParcelIdQuery(MultipleResultsQuery):
@@ -26,82 +26,71 @@ class OttawaParcelIdQuery(MultipleResultsQuery):
     _KEY_MANDATORY = False
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'searchText': location,
-            'layers': 0,
-            'f': 'json',
-            'sr': 4326,
-        }
+        pass
 
     def _adapt_results(self, json_response):
-        return json_response.get('results', [])
+        pass
 
 
 class OttawaParcelResult(OneResult):
 
     @property
     def ok(self):
-        return bool(self.geometry)
+        pass
 
     @property
     def length(self):
         """Length in Feet (f)"""
-        length = self.parse['attributes'].get('Shape_Length')
-        if length:
-            return round(float(length))
+        pass
 
     @property
     def area(self):
         """Square Foot Area (sqft)"""
-        area = self.parse['attributes'].get('Shape_Area')
-        if area:
-            return round(float(area) * 10.76391)
+        pass
 
     @property
     def frontage(self):
         """Length in Feet (f)"""
-        if self.length and self.area:
-            return round(self.area / self.length)
+        pass
 
     @property
     def municipality(self):
-        return self._clean(self.parse['attributes'].get('MUNICIPALITY_NAME'))
+        pass
 
     @property
     def housenumber(self):
-        return self._clean(self.parse['attributes'].get('ADDRESS_NUMBER'))
+        pass
 
     @property
     def suffix(self):
-        return self._clean(self.parse['attributes'].get('SUFFIX'))
+        pass
 
     @property
     def public_land(self):
-        return self._clean(self.parse['attributes'].get('PUBLICLAND'))
+        pass
 
     @property
     def street(self):
-        return self._clean(self.parse['attributes'].get('ROAD_NAME'))
+        pass
 
     @property
     def legal_unit(self):
-        return self._clean(self.parse['attributes'].get('LEGAL_UNIT'))
+        pass
 
     @property
     def pin(self):
-        return self._clean(self.parse['attributes'].get('PIN_NUMBER'))
+        pass
 
     @property
     def geometry(self):
-        return self.parse['geometry']
+        pass
 
     @property
     def postal(self):
-        return self._clean(self.parse['attributes'].get('POSTAL_CODE'))
+        pass
 
     def _clean(self, item):
-        if item:
-            return item.strip()
+        pass
 
 
 class OttawaParcelQuery(MultipleResultsQuery):
@@ -130,19 +119,10 @@ class OttawaParcelQuery(MultipleResultsQuery):
     _KEY_MANDATORY = False
 
     def _build_params(self, location, provider_key, **kwargs):
-        ids = OttawaParcelIdQuery(location)
-        if not ids.address_id:
-            raise ValueError("Could not get any Id for given location")
-
-        return {
-            'searchText': ids.address_id,
-            'layers': 2,
-            'f': 'json',
-            'sr': 4326,
-        }
+        pass
 
     def _adapt_results(self, json_response):
-        return json_response.get('results', [])
+        pass
 
 
 if __name__ == '__main__':

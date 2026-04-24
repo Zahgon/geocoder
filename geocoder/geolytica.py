@@ -18,44 +18,35 @@ class GeolyticaResult(OneResult):
 
     @property
     def lat(self):
-        lat = self.raw.get('latt', '').strip()
-        if lat:
-            return float(lat)
+        pass
 
     @property
     def lng(self):
-        lng = self.raw.get('longt', '').strip()
-        if lng:
-            return float(lng)
+        pass
 
     @property
     def postal(self):
-        return self.raw.get('postal', '').strip()
+        pass
 
     @property
     def housenumber(self):
-        return self._standard.get('stnumber', '').strip()
+        pass
 
     @property
     def street(self):
-        return self._standard.get('staddress', '').strip()
+        pass
 
     @property
     def city(self):
-        return self._standard.get('city', '').strip()
+        pass
 
     @property
     def state(self):
-        return self._standard.get('prov', '').strip()
+        pass
 
     @property
     def address(self):
-        if self.street_number:
-            return u'{0} {1}, {2}'.format(self.street_number, self.route, self.locality)
-        elif self.route and self.route != 'un-known':
-            return u'{0}, {1}'.format(self.route, self.locality)
-        else:
-            return self.locality
+        pass
 
 
 class GeolyticaQuery(MultipleResultsQuery):
@@ -76,21 +67,10 @@ class GeolyticaQuery(MultipleResultsQuery):
     _KEY_MANDATORY = False
 
     def _build_params(self, location, provider_key, **kwargs):
-        params = {
-            'json': 1,
-            'locate': location,
-            'geoit': 'xml'
-        }
-        if 'strictmode' in kwargs:
-            params.update({'strictmode': kwargs.pop('strictmode')})
-        if 'strict' in kwargs:
-            params.update({'strict': kwargs.pop('strict')})
-        if 'auth' in kwargs:
-            params.update({'auth': kwargs.pop('auth')})
-        return params
+        pass
 
     def _adapt_results(self, json_response):
-        return [json_response]
+        pass
 
 if __name__ == '__main__':
     logging.basicConfig(level=logging.INFO)

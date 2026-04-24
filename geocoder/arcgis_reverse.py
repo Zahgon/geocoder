@@ -13,43 +13,43 @@ class ArcgisReverseResult(OneResult):
 
     @property
     def ok(self):
-        return bool(self.address)
+        pass
 
     @property
     def lat(self):
-        return self.raw['location'].get('y')
+        pass
 
     @property
     def lng(self):
-        return self.raw['location'].get('x')
+        pass
 
     @property
     def address(self):
-        return self.raw['address'].get('Match_addr')
+        pass
 
     @property
     def city(self):
-        return self.raw['address'].get('City')
+        pass
 
     @property
     def neighborhood(self):
-        return self.raw['address'].get('Neighbourhood')
+        pass
 
     @property
     def region(self):
-        return self.raw['address'].get('Region')
+        pass
 
     @property
     def country(self):
-        return self.raw['address'].get('CountryCode')
+        pass
 
     @property
     def postal(self):
-        return self.raw['address'].get('Postal')
+        pass
 
     @property
     def state(self):
-        return self.raw['address'].get('Region')
+        pass
 
 
 class ArcgisReverse(ArcgisQuery):
@@ -73,23 +73,13 @@ class ArcgisReverse(ArcgisQuery):
     _RESULT_CLASS = ArcgisReverseResult
 
     def _build_params(self, location, provider_key, **kwargs):
-        location = Location(location)
-        return {
-            'location': u'{}, {}'.format(location.lng, location.lat),
-            'f': 'pjson',
-            'distance': kwargs.get('distance', 50000),
-            'outSR': kwargs.get('outSR', '')
-        }
+        pass
 
     def _adapt_results(self, json_response):
-        return [json_response]
+        pass
 
     def _catch_errors(self, json_response):
-        error = json_response.get('error', None)
-        if error:
-            self.error = error['message']
-
-        return self.error
+        pass
 
 
 if __name__ == '__main__':

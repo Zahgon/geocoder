@@ -15,23 +15,23 @@ class TimezoneResult(OneResult):
 
     @property
     def ok(self):
-        return bool(self.timeZoneName)
+        pass
 
     @property
     def timeZoneId(self):
-        return self.raw.get('timeZoneId')
+        pass
 
     @property
     def timeZoneName(self):
-        return self.raw.get('timeZoneName')
+        pass
 
     @property
     def rawOffset(self):
-        return self.raw.get('rawOffset')
+        pass
 
     @property
     def dstOffset(self):
-        return self.raw.get('dstOffset')
+        pass
 
 
 class TimezoneQuery(MultipleResultsQuery):
@@ -54,13 +54,10 @@ class TimezoneQuery(MultipleResultsQuery):
     _KEY = google_key
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'location': str(Location(location)),
-            'timestamp': kwargs.get('timestamp', time.time()),
-        }
+        pass
 
     def _adapt_results(self, json_response):
-        return [json_response]
+        pass
 
 
 if __name__ == '__main__':

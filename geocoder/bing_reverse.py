@@ -10,14 +10,14 @@ class BingReverseResult(BingResult):
 
     @property
     def ok(self):
-        return bool(self.address)
+        pass
 
 
 class BingReverse(BingQuery):
     """
     Bing Maps REST Services
     =======================
-    The Bing™ Maps REST Services Application Programming Interface (API)
+    The Bingâ„¢ Maps REST Services Application Programming Interface (API)
     provides a Representational State Transfer (REST) interface to
     perform tasks such as creating a static map with pushpins, geocoding
     an address, retrieving imagery metadata, or creating a route.
@@ -33,14 +33,10 @@ class BingReverse(BingQuery):
     _URL = u'http://dev.virtualearth.net/REST/v1/Locations/{0}'
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'o': 'json',
-            'key': provider_key,
-            'maxResults': 1,
-        }
+        pass
 
     def _before_initialize(self, location, **kwargs):
-        self.url = self.url.format(str(Location(location)))
+        pass
 
 
 if __name__ == '__main__':

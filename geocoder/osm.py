@@ -23,25 +23,15 @@ class OsmResult(OneResult):
 
     @property
     def lat(self):
-        lat = self.raw.get('lat')
-        if lat:
-            return float(lat)
+        pass
 
     @property
     def lng(self):
-        lng = self.raw.get('lon')
-        if lng:
-            return float(lng)
+        pass
 
     @property
     def bbox(self):
-        _boundingbox = self.raw.get('boundingbox')
-        if _boundingbox:
-            south = float(_boundingbox[0])
-            west = float(_boundingbox[2])
-            north = float(_boundingbox[1])
-            east = float(_boundingbox[3])
-            return self._get_bbox(south, west, north, east)
+        pass
 
     # ========================== #
     # Tags for individual houses #
@@ -49,19 +39,19 @@ class OsmResult(OneResult):
 
     @property
     def address(self):
-        return self.raw.get('display_name')
+        pass
 
     @property
     def housenumber(self):
-        return self._address.get('house_number')
+        pass
 
     @property
     def street(self):
-        return self._address.get('road')
+        pass
 
     @property
     def postal(self):
-        return self._address.get('postcode')
+        pass
 
     # ============================ #
     # Populated settlements, urban #
@@ -82,7 +72,7 @@ class OsmResult(OneResult):
         Note: the British English spelling is used rather than the
               American English spelling of neighborhood.
         """
-        return self._address.get('neighbourhood')
+        pass
 
     @property
     def suburb(self):
@@ -98,7 +88,7 @@ class OsmResult(OneResult):
         - industrial districts or recreation areas within a settlements with
           specific names.
         """
-        return self._address.get('suburb')
+        pass
 
     @property
     def quarter(self):
@@ -110,7 +100,7 @@ class OsmResult(OneResult):
 
         The term quarter is sometimes used synonymously for neighbourhood.
         """
-        return self._address.get('quarter')
+        pass
 
     # ====================================== #
     # Populated settlements, urban and rural #
@@ -125,7 +115,7 @@ class OsmResult(OneResult):
         countries of the former Soviet Union, where a lot of such unofficial
         settlements exist
         """
-        return self._address.get('hamlet')
+        pass
 
     @property
     def farm(self):
@@ -134,7 +124,7 @@ class OsmResult(OneResult):
         A farm that has its own name. If the farm is not a part of bigger
         settlement use place=isolated_dwelling. See also landuse=farmyard
         """
-        return self._address.get('hamlet')
+        pass
 
     @property
     def locality(self):
@@ -142,7 +132,7 @@ class OsmResult(OneResult):
 
         For an unpopulated named place.
         """
-        return self._address.get('locality')
+        pass
 
     @property
     def isolated_dwelling(self):
@@ -150,7 +140,7 @@ class OsmResult(OneResult):
 
         Smallest kind of human settlement. No more than 2 households.
         """
-        return self._address.get('hamlet')
+        pass
 
     @property
     def hamlet(self):
@@ -159,7 +149,7 @@ class OsmResult(OneResult):
         A smaller rural community typically with less than 100-200 inhabitants,
         few infrastructure.
         """
-        return self._address.get('hamlet')
+        pass
 
     @property
     def village(self):
@@ -172,7 +162,7 @@ class OsmResult(OneResult):
 
         See place=neighbourhood on how to tag divisions within a larger village
         """
-        return self._address.get('village')
+        pass
 
     @property
     def town(self):
@@ -187,7 +177,7 @@ class OsmResult(OneResult):
         See place=neighbourhood and possibly also place=suburb on how to tag
         divisions within a town.
         """
-        return self._address.get('town')
+        pass
 
     @property
     def island(self):
@@ -197,7 +187,7 @@ class OsmResult(OneResult):
         place=islet for very small islandsIdentifies the coastline of an
         island (> 1 km2), also consider place=islet for very small islands
         """
-        return self._address.get('island')
+        pass
 
     @property
     def city(self):
@@ -213,7 +203,7 @@ class OsmResult(OneResult):
         within a city. The outskirts of urban settlements may or may not match
         the administratively declared boundary of the city.
         """
-        return self._address.get('city')
+        pass
 
     # ================================ #
     # Administratively declared places #
@@ -222,37 +212,37 @@ class OsmResult(OneResult):
     @property
     def municipality(self):
         """admin_level=8"""
-        return self._address.get('municipality')
+        pass
 
     @property
     def county(self):
         """admin_level=6"""
-        return self._address.get('county')
+        pass
 
     @property
     def district(self):
         """admin_level=5/6"""
-        return self._address.get('city_district')
+        pass
 
     @property
     def state(self):
         """admin_level=4"""
-        return self._address.get('state')
+        pass
 
     @property
     def region(self):
         """admin_level=3"""
-        return self._address.get('state')
+        pass
 
     @property
     def country(self):
         """admin_level=2"""
-        return self._address.get('country')
+        pass
 
     @property
     def country_code(self):
         """admin_level=2"""
-        return self._address.get('country_code')
+        pass
 
     # ======================== #
     # Quality Control & Others #
@@ -260,47 +250,47 @@ class OsmResult(OneResult):
 
     @property
     def accuracy(self):
-        return self.importance
+        pass
 
     @property
     def quality(self):
-        return self.type
+        pass
 
     @property
     def population(self):
-        return self.raw.get('population')
+        pass
 
     @property
     def license(self):
-        return self.raw.get('license')
+        pass
 
     @property
     def type(self):
-        return self.raw.get('type')
+        pass
 
     @property
     def importance(self):
-        return self.raw.get('importance')
+        pass
 
     @property
     def icon(self):
-        return self.raw.get('icon')
+        pass
 
     @property
     def osm_type(self):
-        return self.raw.get('osm_type')
+        pass
 
     @property
     def osm_id(self):
-        return self.raw.get('osm_id')
+        pass
 
     @property
     def place_id(self):
-        return self.raw.get('place_id')
+        pass
 
     @property
     def place_rank(self):
-        return self.raw.get('place_rank')
+        pass
 
 
 class OsmQuery(MultipleResultsQuery):
@@ -323,25 +313,11 @@ class OsmQuery(MultipleResultsQuery):
 
     def _build_params(self, location, provider_key, **kwargs):
         # backward compatitibility for 'limit' (now maxRows)
-        if 'limit' in kwargs:
-            logging.warning(
-                "argument 'limit' in OSM is deprecated and should be replaced with maxRows")
-            kwargs['maxRows'] = kwargs['limit']
-        # build params
-        return {
-            'q': location,
-            'format': 'jsonv2',
-            'addressdetails': 1,
-            'limit': kwargs.get('maxRows', 1),
-        }
+        pass
 
     def _before_initialize(self, location, **kwargs):
         """ Check if specific URL has not been provided, otherwise, use cls._URL"""
-        url = kwargs.get('url', '')
-        if url.lower() == 'localhost':
-            self.url = 'http://localhost/nominatim/search'
-        elif url:
-            self.url = url
+        pass
         # else:  do not change self.url, which is cls._URL
 
 
@@ -365,26 +341,11 @@ class OsmQueryDetail(MultipleResultsQuery):
 
     def _build_params(self, location, provider_key, **kwargs):
         # backward compatitibility for 'limit' (now maxRows)
-        if 'limit' in kwargs:
-            logging.warning(
-                "argument 'limit' in OSM is deprecated and should be replaced with maxRows")
-            kwargs['maxRows'] = kwargs['limit']
-        # build params
-        query = {
-            'format': 'jsonv2',
-            'addressdetails': 1,
-            'limit': kwargs.get('maxRows', 1),
-        }
-        query.update(kwargs)
-        return query
+        pass
 
     def _before_initialize(self, location, **kwargs):
         """ Check if specific URL has not been provided, otherwise, use cls._URL"""
-        url = kwargs.get('url', '')
-        if url.lower() == 'localhost':
-            self.url = 'http://localhost/nominatim/search'
-        elif url:
-            self.url = url
+        pass
         # else:  do not change self.url, which is cls._URL
 
 

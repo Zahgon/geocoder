@@ -10,7 +10,7 @@ class MapboxReverseResult(MapboxResult):
 
     @property
     def ok(self):
-        return bool(self.address)
+        pass
 
 
 class MapboxReverse(MapboxQuery):
@@ -19,7 +19,7 @@ class MapboxReverse(MapboxQuery):
     ========================
     Reverse geocoding lets you reverse this process, turning a
     pair of lat/lon coordinates into a meaningful place name
-    (-77.036,38.897 → 1600 Pennsylvania Ave NW).
+    (-77.036,38.897 â†’ 1600 Pennsylvania Ave NW).
 
     API Reference
     -------------
@@ -35,16 +35,10 @@ class MapboxReverse(MapboxQuery):
     _URL = 'https://api.mapbox.com/geocoding/v5/mapbox.places/{lng},{lat}.json'
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'access_token': provider_key,
-            'country': kwargs.get('country'),
-            'types': kwargs.get('types'),
-        }
+        pass
 
     def _before_initialize(self, location, **kwargs):
-        self.location = str(Location(location))
-        lat, lng = Location(location).latlng
-        self.url = self.url.format(lng=lng, lat=lat)
+        pass
 
 
 if __name__ == '__main__':

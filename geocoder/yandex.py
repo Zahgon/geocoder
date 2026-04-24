@@ -15,104 +15,90 @@ class YandexResult(OneResult):
 
     @property
     def lat(self):
-        pos = self.raw.get('Point', {}).get('pos')
-        if pos:
-            return pos.split(' ')[1]
+        pass
 
     @property
     def lng(self):
-        pos = self.raw.get('Point', {}).get('pos')
-        if pos:
-            return pos.split(' ')[0]
+        pass
 
     @property
     def bbox(self):
-        envelope = self._meta_data.get('boundedBy', {}).get('Envelope', {})
-        if envelope:
-            east, north = envelope.get('upperCorner', '').split(' ')
-            west, south = envelope.get('lowerCorner', '').split(' ')
-            try:
-                return self._get_bbox(float(south),
-                                      float(west),
-                                      float(north),
-                                      float(east))
-            except:
-                pass
+        pass
 
     @property
     def description(self):
-        return self.raw.get('description')
+        pass
 
     @property
     def address(self):
-        return self._meta_data.get('text')
+        pass
 
     @property
     def quality(self):
-        return self._meta_data.get('kind')
+        pass
 
     @property
     def accuracy(self):
-        return self._meta_data.get('precision')
+        pass
 
     @property
     def _country(self):
-        return self._meta_data.get('AddressDetails', {}).get('Country', {})
+        pass
 
     @property
     def country(self):
-        return self._country.get('CountryName')
+        pass
 
     @property
     def country_code(self):
-        return self._country.get('CountryNameCode')
+        pass
 
     @property
     def _administrativeArea(self):
-        return self._country.get('AdministrativeArea', {})
+        pass
 
     @property
     def state(self):
-        return self._administrativeArea.get('AdministrativeAreaName')
+        pass
 
     @property
     def _subAdministrativeArea(self):
-        return self._administrativeArea.get('SubAdministrativeArea', {})
+        pass
 
     @property
     def county(self):
-        return self._subAdministrativeArea.get('SubAdministrativeAreaName')
+        pass
 
     @property
     def _locality(self):
-        return self._subAdministrativeArea.get('Locality', {})
+        pass
 
     @property
     def city(self):
-        return self._locality.get('LocalityName')
+        pass
 
     @property
     def _thoroughfare(self):
-        return self._locality.get('Thoroughfare', {})
+        pass
 
     @property
     def street(self):
-        return self._thoroughfare.get('ThoroughfareName')
+        pass
 
     @property
     def _premise(self):
-        return self._thoroughfare.get('Premise', {})
+        pass
 
     @property
     def housenumber(self):
-        return self._premise.get('PremiseNumber')
+        pass
 
 
 class YandexQuery(MultipleResultsQuery):
     """
     Yandex
     ======
-    Yandex (Russian: Яндекс) is a Russian Internet company
+    Yandex (Russian: Ð¯Ð½Ð´ÐµÐºÑ�) is a Russian Internet company
     which operates the largest search engine in Russia with
     about 60% market share in that country.
 
@@ -122,12 +108,12 @@ class YandexQuery(MultipleResultsQuery):
     ------
     :param location: Your search location you want geocoded.
     :param lang: Chose the following language:
-        > ru-RU — Russian (by default)
-        > uk-UA — Ukrainian
-        > be-BY — Belarusian
-        > en-US — American English
-        > en-BR — British English
-        > tr-TR — Turkish (only for maps of Turkey)
+        > ru-RU â€” Russian (by default)
+        > uk-UA â€” Ukrainian
+        > be-BY â€” Belarusian
+        > en-US â€” American English
+        > en-BR â€” British English
+        > tr-TR â€” Turkish (only for maps of Turkey)
     :param kind: Type of toponym (only for reverse geocoding):
         > house - house or building
         > street - street
@@ -147,17 +133,10 @@ class YandexQuery(MultipleResultsQuery):
     _KEY_MANDATORY = False
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'geocode': location,
-            'lang': kwargs.get('lang', 'en-US'),
-            'kind': kwargs.get('kind', ''),
-            'format': 'json',
-            'results': kwargs.get('maxRows', 1),
-        }
+        pass
 
     def _adapt_results(self, json_response):
-        return [item['GeoObject'] for item
-                in json_response['response']['GeoObjectCollection']['featureMember']]
+        pass
 
 
 if __name__ == '__main__':

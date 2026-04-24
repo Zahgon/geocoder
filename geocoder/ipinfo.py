@@ -13,46 +13,35 @@ class IpinfoResult(OneResult):
 
     @property
     def lat(self):
-        loc = self.raw.get('loc')
-        if loc:
-            return Location(loc).lat
+        pass
 
     @property
     def lng(self):
-        loc = self.raw.get('loc')
-        if loc:
-            return Location(loc).lng
+        pass
 
     @property
     def address(self):
-        if self.city:
-            return u'{0}, {1}, {2}'.format(self.city, self.state, self.country)
-        elif self.state:
-            return u'{0}, {1}'.format(self.state, self.country)
-        elif self.country:
-            return u'{0}'.format(self.country)
-        else:
-            return u''
+        pass
 
     @property
     def postal(self):
-        return self.raw.get('postal')
+        pass
 
     @property
     def city(self):
-        return self.raw.get('city')
+        pass
 
     @property
     def state(self):
-        return self.raw.get('region')
+        pass
 
     @property
     def country(self):
-        return self.raw.get('country')
+        pass
 
     @property
     def hostname(self):
-        return self.raw.get('hostname')
+        pass
 
     @property
     def ip(self):
@@ -60,7 +49,7 @@ class IpinfoResult(OneResult):
 
     @property
     def org(self):
-        return self.raw.get('org')
+        pass
 
 
 class IpinfoQuery(MultipleResultsQuery):
@@ -77,13 +66,10 @@ class IpinfoQuery(MultipleResultsQuery):
     _KEY_MANDATORY = False
 
     def _before_initialize(self, location, **kwargs):
-        if location.lower() == 'me' or location == '':
-            self.url = 'http://ipinfo.io/json'
-        else:
-            self.url = 'http://ipinfo.io/{0}/json'.format(self.location)
+        pass
 
     def _adapt_results(self, json_response):
-        return [json_response]
+        pass
 
 
 if __name__ == '__main__':

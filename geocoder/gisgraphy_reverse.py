@@ -13,7 +13,7 @@ class GisgraphyReverseResult(GisgraphyResult):
 
     @property
     def ok(self):
-        return bool(self.address)
+        pass
 
 
 class GisgraphyReverse(GisgraphyQuery):
@@ -32,12 +32,7 @@ class GisgraphyReverse(GisgraphyQuery):
     _RESULT_CLASS = GisgraphyReverseResult
 
     def _build_params(self, location, provider_key, **kwargs):
-        location = Location(location)
-        return {
-            'lat': location.lat,
-            'lng': location.lng,
-            'format': 'json',
-        }
+        pass
 
 
 if __name__ == '__main__':

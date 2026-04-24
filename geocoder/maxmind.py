@@ -20,11 +20,11 @@ class MaxmindResults(OneResult):
 
     @property
     def lat(self):
-        return self._location.get('latitude')
+        pass
 
     @property
     def lng(self):
-        return self._location.get('longitude')
+        pass
 
     @property
     def timezone(self):
@@ -32,19 +32,19 @@ class MaxmindResults(OneResult):
 
     @property
     def metro_code(self):
-        return self._location.get('metro_code')
+        pass
 
     @property
     def domain(self):
-        return self._traits.get('domain')
+        pass
 
     @property
     def isp(self):
-        return self._traits.get('isp')
+        pass
 
     @property
     def organization(self):
-        return self._traits.get('organization')
+        pass
 
     @property
     def ip(self):
@@ -52,42 +52,35 @@ class MaxmindResults(OneResult):
 
     @property
     def postal(self):
-        return self.raw.get('postal', {}).get('code')
+        pass
 
     @property
     def city(self):
-        return self.raw.get('city', {}).get('names', {}).get('en')
+        pass
 
     @property
     def state(self):
-        return self.raw.get('subdivision', {}).get('names', {}).get('en')
+        pass
 
     @property
     def country(self):
-        return self.raw.get('country', {}).get('names', {}).get('en')
+        pass
 
     @property
     def country_code(self):
-        return self.raw.get('country', {}).get('iso_code')
+        pass
 
     @property
     def continent(self):
-        return self.raw.get('continent', {}).get('names', {}).get('en')
+        pass
 
     @property
     def continent_code(self):
-        return self.raw.get('continent', {}).get('code')
+        pass
 
     @property
     def address(self):
-        if self.city:
-            return u'{0}, {1}, {2}'.format(self.city, self.state, self.country)
-        elif self.state:
-            return u'{0}, {1}'.format(self.state, self.country)
-        elif self.country:
-            return u'{0}'.format(self.country)
-        else:
-            return u''
+        pass
 
 
 class MaxmindQuery(MultipleResultsQuery):
@@ -111,27 +104,19 @@ class MaxmindQuery(MultipleResultsQuery):
     _KEY_MANDATORY = False
 
     def _build_headers(self, provider_key, **kwargs):
-        return {
-            'Referer': 'https://www.maxmind.com/en/geoip_demo',
-            'Host': 'www.maxmind.com',
-        }
+        pass
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {'demo': 1}
+        pass
 
     def _before_initialize(self, location, **kwargs):
-        location = location or 'me'
-        self.url = self._URL.format(location)
+        pass
 
     def _catch_errors(self, json_response):
-        error = json_response.get('error')
-        if error:
-            self.error = json_response.get('code')
-
-        return self.error
+        pass
 
     def _adapt_results(self, json_response):
-        return [json_response]
+        pass
 
 
 if __name__ == '__main__':

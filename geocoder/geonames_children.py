@@ -15,10 +15,7 @@ class GeonamesChildren(GeonamesQuery):
 
     def _build_params(self, location, provider_key, **kwargs):
         """Will be overridden according to the targetted web service"""
-        return {
-            'geonameId': location,
-            'username': provider_key,
-        }
+        pass
 
 
 if __name__ == '__main__':

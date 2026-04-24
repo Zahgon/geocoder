@@ -13,58 +13,43 @@ class USCensusReverseResult(OneResult):
 
     @property
     def ok(self):
-        return bool(self.raw['States'])
+        pass
 
     @property
     def state(self):
-        if self.raw['States']:
-            return self.raw['States'][0].get('NAME')
+        pass
 
     @property
     def statenumber(self):
-        if self.raw['States']:
-            return self.raw['States'][0].get('STATE')
+        pass
 
     @property
     def county(self):
-        if self.raw['Counties']:
-            return self.raw['Counties'][0].get('NAME')
+        pass
 
     @property
     def countynumber(self):
-        if self.raw['Counties']:
-            return self.raw['Counties'][0].get('COUNTY')
+        pass
 
     @property
     def tract(self):
-        if self.raw['Census Tracts']:
-            return self.raw['Census Tracts'][0].get('NAME')
+        pass
 
     @property
     def tractnumber(self):
-        if self.raw['Census Tracts']:
-            return self.raw['Census Tracts'][0].get('TRACT')
+        pass
 
     @property
     def block(self):
-        if self.raw['2010 Census Blocks']:
-            return self.raw['2010 Census Blocks'][0].get('NAME')
-        elif self.raw['Census Blocks']:
-            return self.raw['Census Blocks'][0].get('NAME')
+        pass
 
     @property
     def blocknumber(self):
-        if self.raw['2010 Census Blocks']:
-            return self.raw['2010 Census Blocks'][0].get('BLOCK')
-        elif self.raw['Census Blocks']:
-            return self.raw['Census Blocks'][0].get('BLOCK')
+        pass
 
     @property
     def geoid(self):
-        if self.raw['2010 Census Blocks']:
-            return self.raw['2010 Census Blocks'][0].get('GEOID')
-        elif self.raw['Census Blocks']:
-            return self.raw['Census Blocks'][0].get('GEOID')
+        pass
 
 
 class USCensusReverse(USCensusQuery):
@@ -85,17 +70,10 @@ class USCensusReverse(USCensusQuery):
     _RESULT_CLASS = USCensusReverseResult
 
     def _build_params(self, location, provider_key, **kwargs):
-        location = Location(location)
-        return {
-            'x': location.longitude,
-            'y': location.latitude,
-            'benchmark': kwargs.get('benchmark', '4'),
-            'vintage': kwargs.get('vintage', '4'),
-            'format': 'json'
-        }
+        pass
 
     def _adapt_results(self, json_response):
-        return [json_response['result']['geographies']]
+        pass
 
 
 if __name__ == '__main__':

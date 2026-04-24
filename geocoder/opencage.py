@@ -24,316 +24,167 @@ class OpenCageResult(OneResult):
 
     @property
     def lat(self):
-        return self._geometry.get('lat')
+        pass
 
     @property
     def lng(self):
-        return self._geometry.get('lng')
+        pass
 
     @property
     def address(self):
-        return self.raw.get('formatted')
+        pass
 
     @property
     def housenumber(self):
-        return self._components.get('house_number')
+        pass
 
     @property
     def house_aliases(self):
-        house = self._components.get('house')
-        building = self._components.get('building')
-        public_building = self._components.get('public_building')
-        if house:  # Priority can be rearranged
-            return house
-        elif building:
-            return building
-        elif public_building:
-            return public_building
+        pass
 
     @property
     def house(self):
-        house = self._components.get('house')
-        if house:
-            return house
-        else:
-            return self.house_aliases
+        pass
 
     @property
     def building(self):
-        building = self._components.get('building')
-        if building:
-            return building
-        else:
-            return self.house_aliases
+        pass
 
     @property
     def public_building(self):
-        public_building = self._components.get('public_building')
-        if public_building:
-            return public_building
-        else:
-            return self.house_aliases
+        pass
 
     @property
     def street_aliases(self):
-        street = self._components.get('street')
-        road = self._components.get('road')
-        footway = self._components.get('footway')
-        street_name = self._components.get('street_name')
-        residential = self._components.get('residential')
-        path = self._components.get('path')
-        pedestrian = self._components.get('pedestrian')
-        if street:
-            return street
-        elif road:
-            return road
-        elif footway:
-            return footway
-        elif street_name:
-            return street_name
-        elif residential:
-            return residential
-        elif path:
-            return path
-        elif pedestrian:
-            return pedestrian
+        pass
 
     @property
     def street(self):
-        street = self._components.get('street')
-        if street:
-            return street
-        else:
-            return self.street_aliases
+        pass
 
     @property
     def footway(self):
-        footway = self._components.get('footway')
-        if footway:
-            return footway
-        else:
-            return self.street_aliases
+        pass
 
     @property
     def road(self):
-        road = self._components.get('road')
-        if road:
-            return road
-        else:
-            return self.street_aliases
+        pass
 
     @property
     def street_name(self):
-        street_name = self._components.get('street_name')
-        if street_name:
-            return street_name
-        else:
-            return self.street_aliases
+        pass
 
     @property
     def residential(self):
-        residential = self._components.get('residential')
-        if residential:
-            return residential
-        else:
-            return self.street_aliases
+        pass
 
     @property
     def path(self):
-        path = self._components.get('path')
-        if path:
-            return path
-        else:
-            return self.street_aliases
+        pass
 
     @property
     def pedestrian(self):
-        pedestrian = self._components.get('pedestrian')
-        if pedestrian:
-            return pedestrian
-        else:
-            return self.street_aliases
+        pass
 
     @property
     def neighbourhood_aliases(self):
-        neighbourhood = self._components.get('neighbourhood')
-        suburb = self._components.get('suburb')
-        city_district = self._components.get('city_district')
-        if neighbourhood:  # Priority can be rearranged
-            return neighbourhood
-        elif suburb:
-            return suburb
-        elif city_district:
-            return city_district
+        pass
 
     @property
     def neighbourhood(self):
-        neighbourhood = self._components.get('neighbourhood')
-        if neighbourhood:
-            return neighbourhood
-        else:
-            return self.neighbourhood_aliases
+        pass
 
     @property
     def suburb(self):
-        suburb = self._components.get('suburb')
-        if suburb:
-            return suburb
-        else:
-            return self.neighbourhood_aliases
+        pass
 
     @property
     def city_district(self):
-        city_district = self._components.get('city_district')
-        if city_district:
-            return city_district
-        else:
-            return self.neighbourhood_aliases
+        pass
 
     @property
     def city_aliases(self):
-        city = self._components.get('city')
-        town = self._components.get('town')
-        if city:  # Priority can be rearranged
-            return city
-        elif town:
-            return town
-        else:  # if nothing in city_aliases, then return village aliases
-            return self.village_aliases
+        pass
 
     @property
     def city(self):
-        city = self._components.get('city')
-        if city:
-            return city
-        else:
-            return self.city_aliases
+        pass
 
     @property
     def town(self):
-        town = self._components.get('town')
-        if town:
-            return town
-        else:
-            return self.city_aliases
+        pass
 
     @property
     def county(self):
-        return self._components.get('county')
+        pass
 
     @property
     def village_aliases(self):
-        village = self._components.get('village')
-        hamlet = self._components.get('hamlet')
-        locality = self._components.get('locality')
-
-        if village:  # Priority can be rearranged
-            return village
-        elif hamlet:
-            return hamlet
-        elif locality:
-            return locality
+        pass
 
     @property
     def village(self):
-        village = self._components.get('village')
-        if village:
-            return village
-        else:
-            return self.village_aliases
+        pass
 
     @property
     def hamlet(self):
-        hamlet = self._components.get('hamlet')
-        if hamlet:
-            return hamlet
-        else:
-            return self.village_aliases
+        pass
 
     @property
     def locality(self):
-        locality = self._components.get('locality')
-        if locality:
-            return locality
-        else:
-            return self.village_aliases
+        pass
 
     @property
     def state_aliases(self):
-        state = self._components.get('state')
-        province = self._components.get('province')
-        state_code = self._components.get('state_code')
-
-        if state:  # Priority can be rearranged
-            return state
-        elif province:
-            return province
-        elif state_code:
-            return state_code
+        pass
 
     @property
     def state(self):
-        state = self._components.get('state')
-        if state:
-            return state
-        else:
-            return self.state_aliases
+        pass
 
     @property
     def province(self):
-        province = self._components.get('province')
-        if province:
-            return province
-        else:
-            return self.state_aliases
+        pass
 
     @property
     def state_code(self):
-        state_code = self._components.get('state_code')
-        if state_code:
-            return state_code
-        else:
-            return self.state_aliases
+        pass
 
     @property
     def state_district(self):
-        return self._components.get('state_district')
+        pass
 
     @property
     def country(self):
-        country = self._components.get('country')
-        if country:
-            return country
-        else:
-            return self._components.get('country_name')
+        pass
 
     @property
     def country_code(self):
-        return self._components.get('country_code')
+        pass
 
     @property
     def postal(self):
-        return self._components.get('postcode')
+        pass
 
     @property
     def postcode(self):
-        return self._components.get('postcode')
+        pass
 
     @property
     def continent(self):
-        return self._components.get('continent')
+        pass
 
     @property
     def island(self):
-        return self._components.get('island')
+        pass
 
     @property
     def region(self):
-        return self._components.get('region')
+        pass
 
     @property
     def confidence(self):
-        return self.raw.get('confidence')
+        pass
 
     @property
     def w3w(self):
@@ -341,36 +192,31 @@ class OpenCageResult(OneResult):
 
     @property
     def mgrs(self):
-        return self._annotations.get('MGRS')
+        pass
 
     @property
     def geohash(self):
-        return self._annotations.get('geohash')
+        pass
 
     @property
     def callingcode(self):
-        return self._annotations.get('callingcode')
+        pass
 
     @property
     def Maidenhead(self):
-        return self._annotations.get('Maidenhead')
+        pass
 
     @property
     def DMS(self):
-        return self._annotations.get('DMS')
+        pass
 
     @property
     def Mercator(self):
-        return self._annotations.get('Mercator')
+        pass
 
     @property
     def bbox(self):
-        south = self._bounds.get('southwest', {}).get('lat')
-        north = self._bounds.get('northeast', {}).get('lat')
-        west = self._bounds.get('southwest', {}).get('lng')
-        east = self._bounds.get('northeast', {}).get('lng')
-        if all([south, west, north, east]):
-            return BBox.factory([south, west, north, east]).as_dict
+        pass
 
 
 class OpenCageQuery(MultipleResultsQuery):
@@ -395,39 +241,14 @@ class OpenCageQuery(MultipleResultsQuery):
     _KEY = opencage_key
 
     def _build_params(self, location, provider_key, **kwargs):
-        base_params = {
-            'query': location,
-            'key': provider_key,
-            'limit': kwargs.get('maxRows', 1)
-        }
-        language = kwargs.get('language', None)
-        if language:
-            base_params['language'] = language
-
-        return base_params
+        pass
 
     def _catch_errors(self, json_response):
-        status = json_response.get('status')
-        if status and status.get('code') != 200:
-            self.status_code = status.get('code')
-            self.error = status.get('message')
-
-        return self.error
+        pass
 
     def _adapt_results(self, json_response):
         # special license attribute
-        self.license = json_response['licenses']
-        # Shows the limit and how many remaining calls you have on your
-        # API Key. Optional for paid OpenCage accounts
-        if json_response.get('rate'):
-            self.remaining_api_calls = json_response['rate']['remaining']
-            self.limit_api_calls = json_response['rate']['limit']
-        else:
-            self.remaining_api_calls = 999999
-            self.limit_api_calls = 999999
-
-        # return geo results
-        return json_response['results']
+        pass
 
 
 if __name__ == '__main__':

@@ -31,18 +31,15 @@ class USCensusBatchResult(OneResult):
 
     @property
     def lat(self):
-        if self._content:
-            return self._coordinates[1]
+        pass
 
     @property
     def lng(self):
-        if self._content:
-            return self._coordinates[0]
+        pass
 
     @property
     def address(self):
-        if self._content:
-            return self._content[0]
+        pass
 
 
 class USCensusBatch(MultipleResultsQuery):
@@ -64,69 +61,19 @@ class USCensusBatch(MultipleResultsQuery):
     _KEY_MANDATORY = False
 
     def generate_batch(self, locations):
-        out = csv_io()
-        writer = csv.writer(out)
-
-        for idx, address in enumerate(locations):
-            writer.writerow([idx, address, None, None, None])
-
-        return csv_encode(out.getvalue())
+        pass
 
     def _build_params(self, locations, provider_key, **kwargs):
-        self.batch = self.generate_batch(locations)
-        self.locations_length = len(locations)
-        self.timeout = int(kwargs.get('timeout', '1800'))  # 30mn timeout, us census can be really slow with big batches
-        self.benchmark = str(kwargs.get('benchmark', 4))
-
-        return {
-            'benchmark': (None, self.benchmark),
-            'addressFile': ('addresses.csv', self.batch)
-        }
+        pass
 
     def _connect(self):
-        self.status_code = 'Unknown'
-
-        try:
-            self.response = response = self.session.post(
-                self.url,
-                files=self.params,
-                headers=self.headers,
-                timeout=self.timeout,
-                proxies=self.proxies
-            )
-
-            # check that response is ok
-            self.status_code = response.status_code
-            response.raise_for_status()
-
-            return response.content
-
-        except (requests.exceptions.RequestException, LookupError) as err:
-            # store real status code and error
-            self.error = u'ERROR - {}'.format(str(err))
-            LOGGER.error("Status code %s from %s: %s",
-                         self.status_code, self.url, self.error)
-
-        return False
+        pass
 
     def _adapt_results(self, response):
-        result = csv_io(csv_decode(response))
-
-        rows = {}
-        for row in csv.reader(result):
-            if row[2] == 'Match':
-                rows[row[0]] = [row[4], row[5]]
-
-        return rows
+        pass
 
     def _parse_results(self, response):
-        rows = self._adapt_results(response)
-
-        # re looping through the results to give them back in their original order
-        for idx in range(0, self.locations_length):
-            self.add(self.one_result(rows.get(str(idx), None)))
-
-        self.current_result = len(self) > 0 and self[0]
+        pass
 
 
 if __name__ == '__main__':

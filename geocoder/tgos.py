@@ -17,118 +17,93 @@ class TgosResult(OneResult):
 
     @property
     def quality(self):
-        return self.type
+        pass
 
     @property
     def lat(self):
-        return self.raw('geometry', {}).get('y')
+        pass
 
     @property
     def lng(self):
-        return self.raw('geometry', {}).get('x')
+        pass
 
     @property
     def address(self):
-        return self.raw.get('FULL_ADDR')
+        pass
 
     @property
     def housenumber(self):
-        number = self.number
-        if number:
-            match = re.match(r'\d+', number)
-            if match:
-                return int(match.group())
-        return number
+        pass
 
     @property
     def street(self):
-        if bool(self.road and self.section):
-            return u'{road}{section}{segment}'.format(
-                road=self.road,
-                section=self.section,
-                segment={'zh-tw': u'段', 'en': 'Segement'}[self.language])
-        return self.road
+        pass
 
     @property
     def state(self):
-        return self.county
+        pass
 
     @property
     def city(self):
-        return self.town
+        pass
 
     @property
     def country(self):
-        return {'en': u'Taiwan', 'zh-tw': u'中華民國'}[self.language]
+        pass
 
     # TGOS specific attributes
     # ========================
     @property
     def alley(self):
-        return self.raw.get('ALLEY')
+        pass
 
     @property
     def lane(self):
-        return self.raw.get('LANE')
+        pass
 
     @property
     def neighborhood(self):
-        return self.raw.get('NEIGHBORHOOD')
+        pass
 
     @property
     def number(self):
-        return self.raw.get('NUMBER')
+        pass
 
     @property
     def road(self):
-        return self.raw.get('ROAD')
+        pass
 
     @property
     def section(self):
-        section = self.raw.get('SECTION')
-        if section:
-            if self.language == 'zh-tw':
-                return {
-                    0: u'零',
-                    1: u'一',
-                    2: u'二',
-                    3: u'三',
-                    4: u'四',
-                    5: u'五',
-                    6: u'六',
-                    7: u'七',
-                    8: u'八',
-                    9: u'九'
-                }[int(section)]
-            return int(section)
+        pass
 
     @property
     def sub_alley(self):
-        return self.raw.get('sub_alley')
+        pass
 
     @property
     def tong(self):
-        return self.raw.get('TONG')
+        pass
 
     @property
     def village(self):
-        return self.raw.get('VILLAGE')
+        pass
 
     @property
     def county(self):
-        return self.raw.get('county')
+        pass
 
     @property
     def name(self):
-        return self.raw.get('name')
+        pass
 
     @property
     def town(self):
-        return self.raw.get('town')
+        pass
 
     @property
     def type(self):
-        return self.raw.get('type')
+        pass
 
 
 class TgosQuery(MultipleResultsQuery):
@@ -151,76 +126,31 @@ class TgosQuery(MultipleResultsQuery):
     @classmethod
     def _get_api_key(cls, key=None):
         # Retrieves API Key from method argument first, then from Environment variables
-        key = key or cls._KEY
-
-        if not key:
-            key = cls._get_tgos_key()
-
-        # raise exception if not valid key found
-        if not key and cls._KEY_MANDATORY:
-            raise ValueError('Provide API Key')
-
-        return key
+        pass
 
     @classmethod
     def _get_tgos_key(cls):
-        url = 'http://api.tgos.nat.gov.tw/TGOS_API/tgos'
-        r = requests.get(url, headers={'Referer': url})
-
-        # TGOS Hash pattern used for TGOS API key
-        pattern = re.compile(r'TGOS.tgHash="([a-zA-Z\d/\-_+=]*)"')
-        match = pattern.search(r.text)
-        if match:
-            return match.group(1)
-        else:
-            raise ValueError('Cannot find TGOS.tgHash')
+        pass
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'format': 'json',
-            'input': location,
-            'center': kwargs.get('method', 'center'),
-            'srs': 'EPSG:4326',
-            'ignoreGeometry': False,
-            'keystr': provider_key,
-            'pnum': kwargs.get('maxRows', 5)
-        }
+        pass
 
     def _before_initialize(self, location, **kwargs):
         # Custom language output
-        language = kwargs.get('language', 'taiwan').lower()
-        if language in ['english', 'en', 'eng']:
-            self.language = 'en'
-        elif language in ['chinese', 'zh']:
-            self.language = 'zh-tw'
-        else:
-            self.language = 'zh-tw'
+        pass
 
     def _catch_errors(self, json_response):
-        status = json_response['status']
-        if status != 'OK':
-            if status == 'REQUEST_DENIED':
-                self.error = json_response['error_message']
-                self.status_code = 401
-            else:
-                self.error = 'Unknown'
-                self.status_code = 500
-
-        return self.error
+        pass
 
     def _adapt_results(self, json_response):
-        return json_response['results']
+        pass
 
     def _parse_results(self, json_response):
         # overriding method to pass language to every result
-        for json_dict in self._adapt_results(json_response):
-            self.add(self.one_result(json_dict, self.language))
-
-        # set default result to use for delegation
-        self.current_result = len(self) > 0 and self[0]
+        pass
 
 
 if __name__ == '__main__':
     logging.basicConfig(level=logging.INFO)
-    g = TgosQuery('台北市內湖區內湖路一段735號', language='en')
+    g = TgosQuery('å�°åŒ—å¸‚å…§æ¹–å�€å…§æ¹–è·¯ä¸€æ®µ735è™Ÿ', language='en')
     g.debug()

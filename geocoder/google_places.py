@@ -27,53 +27,51 @@ class PlacesResult(OneResult):
 
     @property
     def lat(self):
-        return self._location.get('lat')
+        pass
 
     @property
     def lng(self):
-        return self._location.get('lng')
+        pass
 
     @property
     def id(self):
-        return self.raw.get('id')
+        pass
 
     @property
     def reference(self):
-        return self.raw.get('reference')
+        pass
 
     @property
     def place_id(self):
-        return self.raw.get('place_id')
+        pass
 
     @property
     def type(self):
-        type = self.raw.get('types')
-        if type:
-            return type[0]
+        pass
 
     @property
     def address(self):
-        return self.raw.get('formatted_address')
+        pass
 
     @property
     def icon(self):
-        return self.raw.get('icon')
+        pass
 
     @property
     def name(self):
-        return self.raw.get('name')
+        pass
 
     @property
     def vicinity(self):
-        return self.raw.get('vicinity')
+        pass
 
     @property
     def price_level(self):
-        return self.raw.get('price_level')
+        pass
 
     @property
     def rating(self):
-        return self.raw.get('rating')
+        pass
 
 
 class PlacesQuery(MultipleResultsQuery):
@@ -131,49 +129,17 @@ class PlacesQuery(MultipleResultsQuery):
 
     def _build_params(self, location, provider_key, **kwargs):
         # handle specific case of proximity (aka 'location' for google)
-        bbox = kwargs.get('proximity', '')
-        if bbox:
-            bbox = BBox.factory(bbox)
-            # do not forget to convert bbox to google expectations...
-            bbox = bbox.latlng
-
-        # define all
-        params = {
-            # required
-            'query': location,
-            'key': provider_key,
-
-            # optional
-            'location': bbox,
-            'radius': kwargs.get('radius', ''),
-            'language': kwargs.get('language', ''),
-            'minprice': kwargs.get('minprice', ''),
-            'maxprice': kwargs.get('maxprice', ''),
-            'type': kwargs.get('type', ''),
-        }
-
-        # optional, don't send unless needed
-        if 'opennow' in kwargs:
-            params['opennow'] = ''
-
-        # optional, don't send unless needed
-        if 'pagetoken' in kwargs:
-            params['pagetoken'] = kwargs['pagetoken']
-
-        return params
+        pass
 
     def _parse_results(self, json_response):
-        super(PlacesQuery, self)._parse_results(json_response)
-
-        # store page token if any
-        self.next_page_token = json_response.get('next_page_token')
+        pass
 
     def _adapt_results(self, json_response):
-        return json_response['results']
+        pass
 
     @property
     def query(self):
-        return self.location
+        pass
 
 
 if __name__ == '__main__':

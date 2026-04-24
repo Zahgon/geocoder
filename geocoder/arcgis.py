@@ -19,33 +19,27 @@ class ArcgisResult(OneResult):
 
     @property
     def address(self):
-        return self.raw.get('name', '')
+        pass
 
     @property
     def lat(self):
-        return self._feature.get('geometry', {}).get('y')
+        pass
 
     @property
     def lng(self):
-        return self._feature.get('geometry', {}).get('x')
+        pass
 
     @property
     def score(self):
-        return self._feature.get('attributes', {}).get('Score', '')
+        pass
 
     @property
     def quality(self):
-        return self._feature.get('attributes', {}).get('Addr_Type', '')
+        pass
 
     @property
     def bbox(self):
-        _extent = self.raw.get('extent')
-        if _extent:
-            south = _extent.get('ymin')
-            west = _extent.get('xmin')
-            north = _extent.get('ymax')
-            east = _extent.get('xmax')
-            return self._get_bbox(south, west, north, east)
+        pass
 
 
 class ArcgisQuery(MultipleResultsQuery):
@@ -71,28 +65,13 @@ class ArcgisQuery(MultipleResultsQuery):
 
     def _build_params(self, location, provider_key, **kwargs):
         # backward compatitibility for 'limit' (now maxRows)
-        if 'limit' in kwargs:
-            logging.warning(
-                "argument 'limit' in OSM is deprecated and should be replaced with maxRows")
-            kwargs['maxRows'] = kwargs['limit']
-        # build params
-        return {
-            'f': 'json',
-            'text': location,
-            'maxLocations': kwargs.get('maxRows', 1),
-        }
+        pass
 
     def _adapt_results(self, json_response):
-        return json_response['locations']
+        pass
 
     def _catch_errors(self, json_response):
-        status = json_response.get('error')
-        if status:
-            self.error = status.get('code')
-            self.message = status.get('message')
-            self.details = status.get('details')
-
-        return self.error
+        pass
 
 
 if __name__ == '__main__':

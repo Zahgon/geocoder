@@ -13,7 +13,7 @@ class MapzenReverseResult(MapzenResult):
 
     @property
     def ok(self):
-        return bool(self.address)
+        pass
 
 
 class MapzenReverse(MapzenQuery):
@@ -32,16 +32,7 @@ class MapzenReverse(MapzenQuery):
     _RESULT_CLASS = MapzenReverseResult
 
     def _build_params(self, location, provider_key, **kwargs):
-        location = Location(location)
-        return {
-            'point.lat': location.lat,
-            'point.lon': location.lng,
-            'size': kwargs.get('size', 1),
-            'layers': kwargs.get('layers'),
-            'source': kwargs.get('sources'),
-            'boundary.country': kwargs.get('country'),
-            'api_key': provider_key
-        }
+        pass
 
 
 if __name__ == '__main__':

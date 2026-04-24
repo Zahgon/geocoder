@@ -21,86 +21,60 @@ class KomootResult(OneResult):
 
     @property
     def lat(self):
-        return self._geometry['coordinates'][1]
+        pass
 
     @property
     def lng(self):
-        return self._geometry['coordinates'][0]
+        pass
 
     @property
     def bbox(self):
-        extent = self._properties.get('extent')
-        if extent and all(extent):
-            west = extent[0]
-            north = extent[1]
-            east = extent[2]
-            south = extent[3]
-            return BBox.factory([south, west, north, east]).as_dict
+        pass
 
     @property
     def address(self):
         # Ontario, Canada
-        address = ', '.join([self.state, self.country])
-
-        # 453 Booth street, Ottawa ON, Canada
-        if self.housenumber:
-            middle = ', '.join([self.street, self.city])
-            address = ' '.join([self.housenumber, middle, address])
-
-        # 453 Booth street, Ottawa ON, Canada
-        elif self.street:
-            middle = ', '.join([self.street, self.city])
-            address = ' '.join([middle, address])
-
-        # Ottawa ON, Canada
-        elif self.city:
-            address = ' '.join([self.city, address])
-
-        return address
+        pass
 
     @property
     def country(self):
-        return self._properties.get('country', '')
+        pass
 
     @property
     def state(self):
-        if self.osm_value == 'state':
-            return self._properties.get('name', '')
-        return self._properties.get('state', '')
+        pass
 
     @property
     def city(self):
-        if self.osm_value == 'city':
-            return self._properties.get('name', '')
-        return self._properties.get('city', '')
+        pass
 
     @property
     def street(self):
-        return self._properties.get('street', '')
+        pass
 
     @property
     def housenumber(self):
-        return self._properties.get('housenumber', '')
+        pass
 
     @property
     def postal(self):
-        return self._properties.get('postcode', '')
+        pass
 
     @property
     def osm_id(self):
-        return self._properties.get('osm_id', '')
+        pass
 
     @property
     def osm_value(self):
-        return self._properties.get('osm_value', '')
+        pass
 
     @property
     def osm_key(self):
-        return self._properties.get('osm_key', '')
+        pass
 
     @property
     def osm_type(self):
-        return self._properties.get('osm_type', '')
+        pass
 
 
 class KomootQuery(MultipleResultsQuery):
@@ -120,14 +94,10 @@ class KomootQuery(MultipleResultsQuery):
     _KEY_MANDATORY = False
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'q': location,
-            'limit': kwargs.get('maxRows', 1),
-            'lang': 'en',
-        }
+        pass
 
     def _adapt_results(self, json_response):
-        return json_response['features']
+        pass
 
 
 if __name__ == '__main__':

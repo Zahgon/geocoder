@@ -18,70 +18,62 @@ class TomtomResult(OneResult):
 
     @property
     def lat(self):
-        return self.raw.get('position', {}).get('lat')
+        pass
 
     @property
     def lng(self):
-        return self.raw.get('position', {}).get('lon')
+        pass
 
     @property
     def geohash(self):
-        return self.raw.get('id')
+        pass
 
     @property
     def quality(self):
-        return self.raw.get('type')
+        pass
 
     @property
     def bbox(self):
-        viewport = self.raw.get('viewport', {})
-        if viewport:
-            bbox = {
-                'south': viewport.get('btmRightPoint')['lon'],
-                'west': viewport.get('btmRightPoint')['lat'],
-                'north': viewport.get('topLeftPoint')['lon'],
-                'east': viewport.get('topLeftPoint')['lat'],
-            }
-            return BBox.factory(bbox).as_dict
+        pass
 
     @property
     def address(self):
-        return self._address.get('freeformAddress')
+        pass
 
     @property
     def housenumber(self):
-        return self._address.get('streetNumber')
+        pass
 
     @property
     def street(self):
-        return self._address.get('streetName')
+        pass
 
     @property
     def road(self):
-        return self.street
+        pass
 
     @property
     def city(self):
-        return self._address.get('municipality')
+        pass
 
     @property
     def state(self):
-        return self._address.get('countrySubdivisionName', self._address.get('countrySubdivision'))
+        pass
 
     @property
     def country(self):
-        return self._address.get('countryCode')
+        pass
 
     @property
     def postal(self):
-        return self._address.get('postalCode')
+        pass
 
 
 class TomtomQuery(MultipleResultsQuery):
     """
     Geocoding API
     =============
-    The Geocoding API gives developers access to TomTom’s first class geocoding service.
+    The Geocoding API gives developers access to TomTomâ€™s first class geocoding service.
     Developers may call this service through either a single or batch geocoding request.
     This service supports global coverage, with house number level matching in over 50 countries,
     and address point matching where available.
@@ -98,27 +90,16 @@ class TomtomQuery(MultipleResultsQuery):
     _KEY = tomtom_key
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'key': provider_key,
-            'limit': kwargs.get('maxRows', 1),
-            'countrySet': kwargs.get('countrySet'),
-            'lon': kwargs.get('lon'),
-            'lat': kwargs.get('lat'),
-            'radius': kwargs.get('radius')
-        }
+        pass
 
     def _before_initialize(self, location, **kwargs):
-        self.url = self.url.format(location)
+        pass
 
     def _adapt_results(self, json_response):
-        return json_response['results']
+        pass
 
     def _catch_errors(self, json_response):
-        if 'Developer Inactive' in str(json_response):
-            self.error = 'API Key not valid'
-            self.status_code = 401
-
-        return self.error
+        pass
 
 
 if __name__ == '__main__':

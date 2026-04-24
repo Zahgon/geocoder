@@ -11,24 +11,19 @@ class ElevationResult(OneResult):
 
     @property
     def status(self):
-        if self.elevation:
-            return 'OK'
-        else:
-            return 'ERROR - No Elevation found'
+        pass
 
     @property
     def ok(self):
-        return bool(self.elevation)
+        pass
 
     @property
     def meters(self):
-        if self.elevation:
-            return round(self.elevation, 1)
+        pass
 
     @property
     def feet(self):
-        if self.elevation:
-            return round(self.elevation * 3.28084, 1)
+        pass
 
     @property
     def elevation(self):
@@ -36,7 +31,7 @@ class ElevationResult(OneResult):
 
     @property
     def resolution(self):
-        return self.raw.get('resolution')
+        pass
 
 
 class ElevationQuery(MultipleResultsQuery):
@@ -61,12 +56,10 @@ class ElevationQuery(MultipleResultsQuery):
     _KEY = google_key
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'locations': str(Location(location)),
-        }
+        pass
 
     def _adapt_results(self, json_response):
-        return json_response['results']
+        pass
 
 
 if __name__ == '__main__':

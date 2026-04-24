@@ -30,109 +30,103 @@ class GoogleResult(OneResult):
 
     @property
     def lat(self):
-        return self._location.get('lat')
+        pass
 
     @property
     def lng(self):
-        return self._location.get('lng')
+        pass
 
     @property
     def place(self):
-        return self.raw.get('place_id')
+        pass
 
     @property
     def quality(self):
-        quality = self.raw.get('types')
-        if quality:
-            return quality[0]
+        pass
 
     @property
     def accuracy(self):
-        return self._location_type
+        pass
 
     @property
     def bbox(self):
-        south = self._viewport.get('southwest', {}).get('lat')
-        west = self._viewport.get('southwest', {}).get('lng')
-        north = self._viewport.get('northeast', {}).get('lat')
-        east = self._viewport.get('northeast', {}).get('lng')
-        return self._get_bbox(south, west, north, east)
+        pass
 
     @property
     def address(self):
-        return self.raw.get('formatted_address')
+        pass
 
     @property
     def postal(self):
-        return self.raw.get('postal_code', {}).get('short_name')
+        pass
 
     @property
     def subpremise(self):
-        return self.raw.get('subpremise', {}).get('short_name')
+        pass
 
     @property
     def housenumber(self):
-        return self.raw.get('street_number', {}).get('short_name')
+        pass
 
     @property
     def street(self):
-        return self.raw.get('route', {}).get('short_name')
+        pass
 
     @property
     def street_long(self):
-        return self.raw.get('route', {}).get('long_name')
+        pass
 
     @property
     def road_long(self):
-        return self.street_long
+        pass
 
     @property
     def neighborhood(self):
-        return self.raw.get('neighborhood', {}).get('short_name')
+        pass
 
     @property
     def sublocality(self):
-        return self.raw.get('sublocality', {}).get('short_name')
+        pass
 
     @property
     def city(self):
-        return self.raw.get('locality', {}).get('short_name') or self.postal_town
+        pass
 
     @property
     def city_long(self):
-        return self.raw.get('locality', {}).get('long_name') or self.postal_town_long
+        pass
 
     @property
     def postal_town(self):
-        return self.raw.get('postal_town', {}).get('short_name')
+        pass
 
     @property
     def postal_town_long(self):
-        return self.raw.get('postal_town', {}).get('long_name')
+        pass
 
     @property
     def county(self):
-        return self.raw.get('administrative_area_level_2', {}).get('short_name')
+        pass
 
     @property
     def state(self):
-        return self.raw.get('administrative_area_level_1', {}).get('short_name')
+        pass
 
     @property
     def state_long(self):
-        return self.raw.get('administrative_area_level_1', {}).get('long_name')
+        pass
 
     @property
     def province_long(self):
-        return self.state_long
+        pass
 
     @property
     def country(self):
-        return self.raw.get('country', {}).get('short_name')
+        pass
 
     @property
     def country_long(self):
-        return self.raw.get('country', {}).get('long_name')
+        pass
 
 
 class GoogleQuery(MultipleResultsQuery):
@@ -173,45 +167,15 @@ class GoogleQuery(MultipleResultsQuery):
     _KEY_MANDATORY = False
 
     def _build_params(self, location, provider_key, **kwargs):
-        params = self._location_init(location, **kwargs)
-        params['language'] = kwargs.get('language', '')
-        self.rate_limit = kwargs.get('rate_limit', True)
-
-        # adapt params to authentication method
-        # either with client / secret
-        self.client = kwargs.get('client', google_client)
-        self.client_secret = kwargs.get('client_secret', google_client_secret)
-
-        if self.client and self.client_secret:
-            params['client'] = self.client
-            return self._encode_params(params)
-        # or API key
-        else:
-            # provider_key is computed in base.py:
-            # either cls._KEY (google_key) or kwargs['key'] if provided
-            params['key'] = provider_key
-            return params
+        pass
 
     def _location_init(self, location, **kwargs):
-        return {
-            'address': location,
-            'bounds': kwargs.get('bounds', ''),
-            'components': kwargs.get('components', ''),
-            'region': kwargs.get('region', ''),
-        }
+        pass
 
     def _encode_params(self, params):
         # turn non-empty params into sorted list in order to maintain signature validity.
         # Requests will honor the order.
-        ordered_params = sorted([(k, v)
-                                 for (k, v) in params.items() if v])
-        params = OrderedDict(ordered_params)
-
-        # the signature parameter needs to come in the end of the url
-        params['signature'] = self._sign_url(
-            self.url, ordered_params, self.client_secret)
-
-        return params
+        pass
 
     def _sign_url(self, base_url=None, params=None, client_secret=None):
         """ Sign a request URL with a Crypto Key.
@@ -227,66 +191,26 @@ class GoogleQuery(MultipleResultsQuery):
         Returns:
         The signature as a dictionary #signed request URL
         """
-        import hashlib
-        import hmac
-        import base64
-        if six.PY3:
-            from urllib.parse import urlparse, urlencode
-        else:
-            from urllib import urlencode
-            from urlparse import urlparse
-
-        # Return if any parameters aren't given
-        if not base_url or not self.client_secret or not self.client:
-            return None
-
-        # assuming parameters will be submitted to Requests in identical order!
-        url = urlparse(base_url + "?" + urlencode(params))
-
-        # We only need to sign the path+query part of the string
-        url_to_sign = (url.path + "?" + url.query).encode('utf-8')
-
-        # Decode the private key into its binary format
-        # We need to decode the URL-encoded private key
-        decoded_key = base64.urlsafe_b64decode(client_secret)
-
-        # Create a signature using the private key and the URL-encoded
-        # string using HMAC SHA1. This signature will be binary.
-        signature = hmac.new(decoded_key, url_to_sign, hashlib.sha1)
-
-        # Encode the binary signature into base64 for use within a URL
-        encoded_signature = base64.urlsafe_b64encode(signature.digest())
-
-        # Return signature (to be appended as a 'signature' in params)
-        return encoded_signature
+        pass
 
     def rate_limited_get(self, *args, **kwargs):
-        if not self.rate_limit:
-            return super(GoogleQuery, self).rate_limited_get(*args, **kwargs)
-        elif self.client and self.client_secret:
-            return self.rate_limited_get_for_work(*args, **kwargs)
-        else:
-            return self.rate_limited_get_for_dev(*args, **kwargs)
+        pass
 
     @ratelim.greedy(2500, 60 * 60 * 24)
     @ratelim.greedy(10, 1)
     def rate_limited_get_for_dev(self, *args, **kwargs):
-        return super(GoogleQuery, self).rate_limited_get(*args, **kwargs)
+        pass
 
     @ratelim.greedy(100000, 60 * 60 * 24)  # Google for Work daily limit
     @ratelim.greedy(50, 1)  # Google for Work limit per second
     def rate_limited_get_for_work(self, *args, **kwargs):
-        return super(GoogleQuery, self).rate_limited_get(*args, **kwargs)
+        pass
 
     def _catch_errors(self, json_response):
-        status = json_response.get('status')
-        if not status == 'OK':
-            self.error = status
-
-        return self.error
+        pass
 
     def _adapt_results(self, json_response):
-        return json_response.get('results', [])
+        pass
 
 
 if __name__ == '__main__':

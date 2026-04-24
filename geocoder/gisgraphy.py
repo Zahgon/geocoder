@@ -12,39 +12,39 @@ class GisgraphyResult(OneResult):
 
     @property
     def lat(self):
-        return self.raw.get('lat')
+        pass
 
     @property
     def lng(self):
-        return self.raw.get('lng')
+        pass
 
     @property
     def address(self):
-        return self.raw.get('formatedFull', '')
+        pass
 
     @property
     def country(self):
-        return self.raw.get('countryCode', '')
+        pass
 
     @property
     def state(self):
-        return self.raw.get('state', '')
+        pass
 
     @property
     def city(self):
-        return self.raw.get('city', '')
+        pass
 
     @property
     def street(self):
-        return self.raw.get('streetName', '')
+        pass
 
     @property
     def housenumber(self):
-        return self.raw.get('houseNumber', '')
+        pass
 
     @property
     def postal(self):
-        return self.raw.get('zipCode', '')
+        pass
 
 
 class GisgraphyQuery(MultipleResultsQuery):
@@ -64,20 +64,13 @@ class GisgraphyQuery(MultipleResultsQuery):
     _KEY_MANDATORY = False
     
     def _build_headers(self, provider_key, **kwargs):
-        return {
-            'Referer': "https://services.gisgraphy.com",
-            'User-agent': 'geocoder-converter'
-        }
+        pass
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'address': location,
-            'limitnbresult': kwargs.get('maxRows', 1),
-            'format': 'json',
-        }
+        pass
 
     def _adapt_results(self, json_response):
-        return json_response['result']
+        pass
 
 if __name__ == '__main__':
     logging.basicConfig(level=logging.INFO)

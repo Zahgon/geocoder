@@ -10,7 +10,7 @@ class MapQuestReverseResult(MapquestResult):
 
     @property
     def ok(self):
-        return bool(self.quality)
+        pass
 
 
 class MapquestReverse(MapquestQuery):
@@ -33,12 +33,7 @@ class MapquestReverse(MapquestQuery):
     _URL = 'http://www.mapquestapi.com/geocoding/v1/reverse'
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'key': provider_key,
-            'location': str(Location(location)),
-            'maxResults': 1,
-            'outFormat': 'json',
-        }
+        pass
 
 
 if __name__ == '__main__':

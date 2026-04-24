@@ -14,54 +14,43 @@ class FreeGeoIPResult(OneResult):
 
     @property
     def lat(self):
-        return self.raw.get('latitude')
+        pass
 
     @property
     def lng(self):
-        return self.raw.get('longitude')
+        pass
 
     @property
     def address(self):
-        if self.city:
-            return u'{0}, {1} {2}'.format(self.city, self.state, self.country)
-        elif self.state:
-            return u'{0}, {1}'.format(self.state, self.country)
-        elif self.country:
-            return u'{0}'.format(self.country)
-        return u''
+        pass
 
     @property
     def postal(self):
-        zip_code = self.raw.get('zip_code')
-        postal_code = self.raw.get('postal_code')
-        if zip_code:
-            return zip_code
-        if postal_code:
-            return postal_code
+        pass
 
     @property
     def city(self):
-        return self.raw.get('city')
+        pass
 
     @property
     def state(self):
-        return self.raw.get('region')
+        pass
 
     @property
     def region_code(self):
-        return self.raw.get('region_code')
+        pass
 
     @property
     def country(self):
-        return self.raw.get('country_name')
+        pass
 
     @property
     def country_code3(self):
-        return self.raw.get('country_code3')
+        pass
 
     @property
     def continent(self):
-        return self.raw.get('continent')
+        pass
 
     @property
     def timezone(self):
@@ -69,19 +58,19 @@ class FreeGeoIPResult(OneResult):
 
     @property
     def area_code(self):
-        return self.raw.get('area_code')
+        pass
 
     @property
     def dma_code(self):
-        return self.raw.get('dma_code')
+        pass
 
     @property
     def offset(self):
-        return self.raw.get('offset')
+        pass
 
     @property
     def organization(self):
-        return self.raw.get('organization')
+        pass
 
     @property
     def ip(self):
@@ -89,7 +78,7 @@ class FreeGeoIPResult(OneResult):
 
     @property
     def time_zone(self):
-        return self.raw.get('time_zone')
+        pass
 
 
 class FreeGeoIPQuery(MultipleResultsQuery):
@@ -117,15 +106,15 @@ class FreeGeoIPQuery(MultipleResultsQuery):
     _KEY_MANDATORY = False
 
     def _before_initialize(self, location, **kwargs):
-        self.url += location
+        pass
 
     @staticmethod
     @ratelim.greedy(10000, 60 * 60)
     def rate_limited_get(*args, **kwargs):
-        return requests.get(*args, **kwargs)
+        pass
 
     def _adapt_results(self, json_response):
-        return [json_response]
+        pass
 
 if __name__ == '__main__':
     logging.basicConfig(level=logging.INFO)

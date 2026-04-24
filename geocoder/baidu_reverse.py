@@ -12,39 +12,39 @@ from geocoder.baidu import BaiduQuery
 class BaiduReverseResult(OneResult):
     @property
     def ok(self):
-        return bool(self.address)
+        pass
 
     @property
     def address(self):
-        return self.raw['formatted_address']
+        pass
 
     @property
     def country(self):
-        return self.raw['addressComponent']['country']
+        pass
 
     @property
     def province(self):
-        return self.raw['addressComponent']['province']
+        pass
 
     @property
     def state(self):
-        return self.raw['addressComponent']['province']
+        pass
 
     @property
     def city(self):
-        return self.raw['addressComponent']['city']
+        pass
 
     @property
     def district(self):
-        return self.raw['addressComponent']['district']
+        pass
 
     @property
     def street(self):
-        return self.raw['addressComponent']['street']
+        pass
 
     @property
     def housenumber(self):
-        return self.raw['addressComponent']['street_number']
+        pass
 
 
 class BaiduReverse(BaiduQuery):
@@ -72,17 +72,7 @@ class BaiduReverse(BaiduQuery):
     _RESULT_CLASS = BaiduReverseResult
 
     def _build_params(self, location, provider_key, **kwargs):
-        location = Location(location)
-        params = {
-            'location': str(location),
-            'ret_coordtype': kwargs.get('coordtype', 'wgs84ll'),
-            'output': 'json',
-            'ak': provider_key
-        }
-        if ('lang_code' in kwargs):
-            params['accept-language'] = kwargs['lang_code']
-
-        return params
+        pass
 
 
 if __name__ == '__main__':

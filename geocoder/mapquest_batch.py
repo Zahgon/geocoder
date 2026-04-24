@@ -11,7 +11,7 @@ class MapQuestBatchResult(MapquestResult):
 
     @property
     def ok(self):
-        return bool(self.quality)
+        pass
 
 
 class MapquestBatch(MultipleResultsQuery):
@@ -37,21 +37,10 @@ class MapquestBatch(MultipleResultsQuery):
     _KEY = mapquest_key
 
     def _build_params(self, location, provider_key, **kwargs):
-        self._TIMEOUT = kwargs.get('timeout', 30)
-
-        return {
-            'key': provider_key,
-            'location': location,
-            'maxResults': 1,
-            'outFormat': 'json',
-        }
+        pass
 
     def _adapt_results(self, json_response):
-        results = json_response.get('results', [])
-        if results:
-            return [result['locations'][0] for result in results]
-
-        return []
+        pass
 
 
 if __name__ == '__main__':

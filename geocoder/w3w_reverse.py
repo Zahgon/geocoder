@@ -10,7 +10,7 @@ class W3WReverseResult(W3WResult):
 
     @property
     def ok(self):
-        return bool(self.words)
+        pass
 
 
 class W3WReverse(W3WQuery):
@@ -43,10 +43,7 @@ class W3WReverse(W3WQuery):
     _RESULT_CLASS = W3WReverseResult
 
     def _build_params(self, location, provider_key, **kwargs):
-        return {
-            'coords': location,
-            'key': provider_key,
-        }
+        pass
 
 
 if __name__ == '__main__':

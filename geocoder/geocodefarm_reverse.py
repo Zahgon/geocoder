@@ -39,14 +39,7 @@ class GeocodeFarmReverse(GeocodeFarmQuery):
     _URL = 'https://www.geocode.farm/v3/json/reverse/'
 
     def _build_params(self, location, provider_key, **kwargs):
-        location = Location(location)
-        return {
-            'lat': location.latitude,
-            'lon': location.longitude,
-            'key': provider_key,
-            'lang': kwargs.get('lang', ''),
-            'country': kwargs.get('country', ''),
-        }
+        pass
 
 
 if __name__ == '__main__':
