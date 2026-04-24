@@ -54,7 +54,7 @@ class FreeGeoIPResult(OneResult):
 
     @property
     def timezone(self):
-        return self.raw.get('timezone')
+        pass
 
     @property
     def area_code(self):
@@ -74,7 +74,7 @@ class FreeGeoIPResult(OneResult):
 
     @property
     def ip(self):
-        return self.raw.get('ip')
+        pass
 
     @property
     def time_zone(self):

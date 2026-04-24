@@ -28,7 +28,7 @@ class MaxmindResults(OneResult):
 
     @property
     def timezone(self):
-        return self._location.get('time_zone')
+        pass
 
     @property
     def metro_code(self):
@@ -48,7 +48,7 @@ class MaxmindResults(OneResult):
 
     @property
     def ip(self):
-        return self._traits.get('ip_address')
+        pass
 
     @property
     def postal(self):

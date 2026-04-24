@@ -74,7 +74,7 @@ class BingQuery(MultipleResultsQuery):
     """
     Bing Maps REST Services
     =======================
-    The Bingâ„¢ Maps REST Services Application Programming Interface (API)
+    The Bing™ Maps REST Services Application Programming Interface (API)
     provides a Representational State Transfer (REST) interface to
     perform tasks such as creating a static map with pushpins, geocoding
     an address, retrieving imagery metadata, or creating a route.

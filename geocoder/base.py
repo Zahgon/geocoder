@@ -18,10 +18,10 @@ if is_python2:
     from urlparse import urlparse
 
     class MutableSequence(object):
-        pass
-        pass
-        def pop(self, i=-1): return self._list.pop(i) # noqa
-        pass
+        def index(self, v, **kwargs): pass
+        def count(self, v): pass
+        def pop(self, i=-1): pass
+        def remove(self, v): pass
         def __iter__(self): return iter(self._list) # noqa
         def __contains__(self, v): return self._list.__contains__(v) # noqa
         def __eq__(self, other): return self._list == other # noqa
@@ -66,42 +66,42 @@ class OneResult(object):
 
     # Essential attributes for Quality Control
     @property                        # noqa
-    pass
+    def lat(self): pass
 
     @property                        # noqa
-    pass
+    def lng(self): pass
 
     @property                        # noqa
-    pass
+    def accuracy(self): pass
 
     @property                        # noqa
-    pass
+    def quality(self): pass
 
     # Bounding Box attributes
     @property                        # noqa
-    pass
+    def bbox(self): pass
 
     # Essential attributes for Street Address
     @property                        # noqa
-    pass
+    def address(self): pass
 
     @property                        # noqa
-    pass
+    def housenumber(self): pass
 
     @property                        # noqa
-    pass
+    def street(self): pass
 
     @property                        # noqa
-    pass
+    def city(self): pass
 
     @property                        # noqa
-    pass
+    def state(self): pass
 
     @property                        # noqa
-    pass
+    def country(self): pass
 
     @property                        # noqa
-    pass
+    def postal(self): pass
 
     def __repr__(self):
         """ Display [address] if available; [lat,lng] otherwise"""
@@ -127,45 +127,7 @@ class OneResult(object):
         pass
 
     def debug(self, verbose=True):
-        with StringIO() as output:
-            print(u'\n', file=output)
-            print(u'From provider\n', file=output)
-            print(u'-----------\n', file=output)
-            print(str(json.dumps(self.raw, indent=4)), file=output)
-            print(u'\n', file=output)
-            print(u'Cleaned json\n', file=output)
-            print(u'-----------\n', file=output)
-            print(str(json.dumps(self.json, indent=4)), file=output)
-            print(u'\n', file=output)
-            print(u'OSM Quality\n', file=output)
-            print(u'-----------\n', file=output)
-            osm_count = 0
-            for key in self.osm:
-                if 'addr:' in key:
-                    if self.json.get(key.replace('addr:', '')):
-                        print(u'- [x] {0}\n'.format(key), file=output)
-                        osm_count += 1
-                    else:
-                        print(u'- [ ] {0}\n'.format(key), file=output)
-            print(u'({0}/{1})\n'.format(osm_count, len(self.osm) - 2), file=output)
-            print(u'\n', file=output)
-            print(u'Fieldnames\n', file=output)
-            print(u'----------\n', file=output)
-            fields_count = 0
-            for fieldname in self.fieldnames:
-                if self.json.get(fieldname):
-                    print(u'- [x] {0}\n'.format(fieldname), file=output)
-                    fields_count += 1
-                else:
-                    print(u'- [ ] {0}\n'.format(fieldname), file=output)
-            print(u'({0}/{1})\n'.format(fields_count, len(self.fieldnames)), file=output)
-
-            # print in verbose mode
-            if verbose:
-                print(output.getvalue())
-
-            # return stats
-            return [osm_count, fields_count]
+        pass
 
     def _get_bbox(self, south, west, north, east):
         pass
@@ -180,26 +142,7 @@ class OneResult(object):
 
     @property
     def osm(self):
-        osm = dict()
-        if self.ok:
-            osm['x'] = self.x
-            osm['y'] = self.y
-            if self.housenumber:
-                osm['addr:housenumber'] = self.housenumber
-            if self.road:
-                osm['addr:street'] = self.road
-            if self.city:
-                osm['addr:city'] = self.city
-            if self.state:
-                osm['addr:state'] = self.state
-            if self.country:
-                osm['addr:country'] = self.country
-            if self.postal:
-                osm['addr:postal'] = self.postal
-            if hasattr(self, 'population'):
-                if self.population:
-                    osm['population'] = self.population
-        return osm
+        pass
 
     @property
     def geojson(self):
@@ -425,30 +368,7 @@ class MultipleResultsQuery(MutableSequence):
         pass
 
     def debug(self, verbose=True):
-        with StringIO() as output:
-            print(u'===\n', file=output)
-            print(str(repr(self)), file=output)
-            print(u'===\n', file=output)
-            print(u'\n', file=output)
-            print(u'#res: {}\n'.format(len(self)), file=output)
-            print(u'code: {}\n'.format(self.status_code), file=output)
-            print(u'url:  {}\n'.format(self.url), file=output)
-
-            stats = []
-
-            if self.ok:
-                for index, result in enumerate(self):
-                    print(u'\n', file=output)
-                    print(u'Details for result #{}\n'.format(index + 1), file=output)
-                    print(u'---\n', file=output)
-                    stats.append(result.debug())
-            else:
-                print(self.status, file=output)
-
-            if verbose:
-                print(output.getvalue())
-
-            return stats
+        pass
 
     # Delegation to current result
     def set_default_result(self, index):

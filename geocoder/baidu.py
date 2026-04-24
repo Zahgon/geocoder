@@ -82,5 +82,5 @@ class BaiduQuery(MultipleResultsQuery):
 
 if __name__ == '__main__':
     logging.basicConfig(level=logging.INFO)
-    g = BaiduQuery('å°†å�°è·¯', key='')
+    g = BaiduQuery('将台路', key='')
     g.debug()

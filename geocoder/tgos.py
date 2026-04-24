@@ -152,5 +152,5 @@ class TgosQuery(MultipleResultsQuery):
 
 if __name__ == '__main__':
     logging.basicConfig(level=logging.INFO)
-    g = TgosQuery('å�°åŒ—å¸‚å…§æ¹–å�€å…§æ¹–è·¯ä¸€æ®µ735è™Ÿ', language='en')
+    g = TgosQuery('台北市內湖區內湖路一段735號', language='en')
     g.debug()

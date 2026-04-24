@@ -74,7 +74,7 @@ class GeocodeFarmResult(OneResult):
 
     @property
     def elevation(self):
-        return self._location_details.get('elevation')
+        pass
 
     @property
     def timezone_long(self):

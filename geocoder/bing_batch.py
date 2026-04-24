@@ -31,23 +31,14 @@ class BingBatchResult(OneResult):
         pass
 
     def debug(self, verbose=True):
-        with csv_io() as output:
-            print('\n', file=output)
-            print('{} result\n'.format(self.__class__.__name__), file=output)
-            print('-----------\n', file=output)
-            print(self._content, file=output)
-
-            if verbose:
-                print(output.getvalue())
-
-            return [None, None]
+        pass
 
 
 class BingBatch(MultipleResultsQuery):
     """
     Bing Maps REST Services
     =======================
-    The Bingâ„¢ Maps REST Services Application Programming Interface (API)
+    The Bing™ Maps REST Services Application Programming Interface (API)
     provides a Representational State Transfer (REST) interface to
     perform tasks such as creating a static map with pushpins, geocoding
     an address, retrieving imagery metadata, or creating a route.

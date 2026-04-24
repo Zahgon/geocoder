@@ -78,7 +78,7 @@ class MapboxQuery(MultipleResultsQuery):
     Mapbox Geocoding
     ================
     The Mapbox Geocoding API lets you convert location text into
-    geographic coordinates (1600 Pennsylvania Ave NW â†’ -77.0366,38.8971).
+    geographic coordinates (1600 Pennsylvania Ave NW → -77.0366,38.8971).
 
     API Reference
     -------------

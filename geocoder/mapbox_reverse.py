@@ -19,7 +19,7 @@ class MapboxReverse(MapboxQuery):
     ========================
     Reverse geocoding lets you reverse this process, turning a
     pair of lat/lon coordinates into a meaningful place name
-    (-77.036,38.897 â†’ 1600 Pennsylvania Ave NW).
+    (-77.036,38.897 → 1600 Pennsylvania Ave NW).
 
     API Reference
     -------------

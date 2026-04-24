@@ -27,7 +27,7 @@ class ElevationResult(OneResult):
 
     @property
     def elevation(self):
-        return self.raw.get('elevation')
+        pass
 
     @property
     def resolution(self):

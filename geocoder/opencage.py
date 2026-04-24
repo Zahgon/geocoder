@@ -188,7 +188,7 @@ class OpenCageResult(OneResult):
 
     @property
     def w3w(self):
-        return self._annotations.get('what3words', {}).get('words')
+        pass
 
     @property
     def mgrs(self):

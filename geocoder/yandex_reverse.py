@@ -20,7 +20,7 @@ class YandexReverse(YandexQuery):
     """
     Yandex
     ======
-    Yandex (Russian: Ð¯Ð½Ð´ÐµÐºÑ�) is a Russian Internet company
+    Yandex (Russian: Яндекс) is a Russian Internet company
     which operates the largest search engine in Russia with
     about 60% market share in that country.
     The Yandex home page has been rated as the most popular website in Russia.
@@ -28,12 +28,12 @@ class YandexReverse(YandexQuery):
     ------
     :param location: Your search location you want geocoded.
     :param lang: Chose the following language:
-        > ru-RU â€” Russian (by default)
-        > uk-UA â€” Ukrainian
-        > be-BY â€” Belarusian
-        > en-US â€” American English
-        > en-BR â€” British English
-        > tr-TR â€” Turkish (only for maps of Turkey)
+        > ru-RU — Russian (by default)
+        > uk-UA — Ukrainian
+        > be-BY — Belarusian
+        > en-US — American English
+        > en-BR — British English
+        > tr-TR — Turkish (only for maps of Turkey)
     :param kind: Type of toponym (only for reverse geocoding):
         > house - house or building
         > street - street

@@ -41,16 +41,7 @@ class BingBatchReverseResult(BingBatchResult):
         pass
 
     def debug(self, verbose=True):
-        with csv_io() as output:
-            print('\n', file=output)
-            print('Bing Batch result\n', file=output)
-            print('-----------\n', file=output)
-            print(self._content, file=output)
-
-            if verbose:
-                print(output.getvalue())
-
-            return [None, None]
+        pass
 
 
 class BingBatchReverse(BingBatch):

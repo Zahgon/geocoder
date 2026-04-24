@@ -45,7 +45,7 @@ class IpinfoResult(OneResult):
 
     @property
     def ip(self):
-        return self.raw.get('ip')
+        pass
 
     @property
     def org(self):

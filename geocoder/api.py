@@ -184,18 +184,7 @@ def get(location, **kwargs):
 
     :param ``method``: Define the method (geocode, method).
     """
-    provider = kwargs.get('provider', 'bing').lower().strip()
-    method = kwargs.get('method', 'geocode').lower().strip()
-    if isinstance(location, (list, dict)) and method == 'geocode':
-        raise ValueError("Location should be a string")
-
-    if provider not in options:
-        raise ValueError("Invalid provider")
-
-    else:
-        if method not in options[provider]:
-            raise ValueError("Invalid method")
-    return options[provider][method](location, **kwargs)
+    pass
 
 
 def distance(*args, **kwargs):
@@ -208,13 +197,13 @@ def distance(*args, **kwargs):
         > feet
         > meters
     """
-    return Distance(*args, **kwargs)
+    pass
 
 
 def location(location, **kwargs):
     """Parser for different location formats
     """
-    return Location(location, **kwargs)
+    pass
 
 
 def google(location, **kwargs):
@@ -229,7 +218,7 @@ def google(location, **kwargs):
         > timezone
         > elevation
     """
-    return get(location, provider='google', **kwargs)
+    pass
 
 
 def mapbox(location, **kwargs):
@@ -242,7 +231,7 @@ def mapbox(location, **kwargs):
         > reverse
         > batch
     """
-    return get(location, provider='mapbox', **kwargs)
+    pass
 
 
 def yandex(location, **kwargs):
@@ -251,12 +240,12 @@ def yandex(location, **kwargs):
     :param ``location``: Your search location you want geocoded.
     :param ``maxRows``: (default=1) Max number of results to fetch
     :param ``lang``: Chose the following language:
-        > ru-RU â€” Russian (by default)
-        > uk-UA â€” Ukrainian
-        > be-BY â€” Belarusian
-        > en-US â€” American English
-        > en-BR â€” British English
-        > tr-TR â€” Turkish (only for maps of Turkey)
+        > ru-RU — Russian (by default)
+        > uk-UA — Ukrainian
+        > be-BY — Belarusian
+        > en-US — American English
+        > en-BR — British English
+        > tr-TR — Turkish (only for maps of Turkey)
     :param ``kind``: Type of toponym (only for reverse geocoding):
         > house - house or building
         > street - street
@@ -264,7 +253,7 @@ def yandex(location, **kwargs):
         > district - city district
         > locality - locality (city, town, village, etc.)
     """
-    return get(location, provider='yandex', **kwargs)
+    pass
 
 
 def w3w(location, **kwargs):
@@ -274,7 +263,7 @@ def w3w(location, **kwargs):
     :param ``key``: W3W API key.
     :param ``method``: Chose a method (geocode, method)
     """
-    return get(location, provider='w3w', **kwargs)
+    pass
 
 
 def baidu(location, **kwargs):
@@ -284,7 +273,7 @@ def baidu(location, **kwargs):
     :param ``key``: Baidu API key.
     :param ``referer``: Baidu API referer website.
     """
-    return get(location, provider='baidu', **kwargs)
+    pass
 
 
 def gaode(location, **kwargs):
@@ -294,7 +283,7 @@ def gaode(location, **kwargs):
     :param ``key``: Gaode API key.
     :param ``referer``: Gaode API referer website.
     """
-    return get(location, provider='gaode', **kwargs)
+    pass
 
 
 def komoot(location, **kwargs):
@@ -302,7 +291,7 @@ def komoot(location, **kwargs):
 
     :param ``location``: Your search location you want geocoded.
     """
-    return get(location, provider='komoot', **kwargs)
+    pass
 
 
 def ottawa(location, **kwargs):
@@ -311,7 +300,7 @@ def ottawa(location, **kwargs):
     :param ``location``: Your search location you want geocoded.
     :param ``maxRows``: (default=1) Max number of results to fetch
     """
-    return get(location, provider='ottawa', **kwargs)
+    pass
 
 
 def elevation(location, **kwargs):
@@ -319,7 +308,7 @@ def elevation(location, **kwargs):
 
     :param ``location``: Your search location you want to retrieve elevation data.
     """
-    return get(location, method='elevation', provider='google', **kwargs)
+    pass
 
 
 def places(location, **kwargs):
@@ -328,7 +317,7 @@ def places(location, **kwargs):
     :param ``location``: Your search location you want geocoded.
     :param ``proximity``: Search within given area (bbox, bounds, or around latlng)
     """
-    return get(location, method='places', provider='google', **kwargs)
+    pass
 
 
 def timezone(location, **kwargs):
@@ -337,7 +326,7 @@ def timezone(location, **kwargs):
     :param ``location``: Your search location you want to retrieve timezone data.
     :param ``timestamp``: Define your own specified time to calculate timezone.
     """
-    return get(location, method='timezone', provider='google', **kwargs)
+    pass
 
 
 def reverse(location, provider="google", **kwargs):
@@ -349,7 +338,7 @@ def reverse(location, provider="google", **kwargs):
         > google
         > bing
     """
-    return get(location, method='reverse', provider=provider, **kwargs)
+    pass
 
 
 def bing(location, **kwargs):
@@ -362,7 +351,7 @@ def bing(location, **kwargs):
         > geocode
         > reverse
     """
-    return get(location, provider='bing', **kwargs)
+    pass
 
 
 def yahoo(location, **kwargs):
@@ -370,7 +359,7 @@ def yahoo(location, **kwargs):
 
     :param ``location``: Your search location you want geocoded.
     """
-    return get(location, provider='yahoo', **kwargs)
+    pass
 
 
 def geolytica(location, **kwargs):
@@ -378,7 +367,7 @@ def geolytica(location, **kwargs):
 
     :param ``location``: Your search location you want geocoded.
     """
-    return get(location, provider='geolytica', **kwargs)
+    pass
 
 
 def opencage(location, **kwargs):
@@ -387,7 +376,7 @@ def opencage(location, **kwargs):
     :param ``location``: Your search location you want geocoded.
     :param ``key``: (optional) use your own API Key from OpenCage.
     """
-    return get(location, provider='opencage', **kwargs)
+    pass
 
 
 def arcgis(location, **kwargs):
@@ -395,7 +384,7 @@ def arcgis(location, **kwargs):
 
     :param ``location``: Your search location you want geocoded.
     """
-    return get(location, provider='arcgis', **kwargs)
+    pass
 
 
 def here(location, **kwargs):
@@ -409,7 +398,7 @@ def here(location, **kwargs):
         > geocode
         > reverse
     """
-    return get(location, provider='here', **kwargs)
+    pass
 
 
 def nokia(location, **kwargs):
@@ -422,7 +411,7 @@ def nokia(location, **kwargs):
         > geocode
         > reverse
     """
-    return get(location, provider='here', **kwargs)
+    pass
 
 
 def tomtom(location, **kwargs):
@@ -432,7 +421,7 @@ def tomtom(location, **kwargs):
     :param ``key``: (optional) use your own API Key from TomTom.
     :param ``maxRows``: (default=1) Max number of results to fetch
     """
-    return get(location, provider='tomtom', **kwargs)
+    pass
 
 
 def mapquest(location, **kwargs):
@@ -445,7 +434,7 @@ def mapquest(location, **kwargs):
         > geocode
         > reverse
     """
-    return get(location, provider='mapquest', **kwargs)
+    pass
 
 
 def osm(location, **kwargs):
@@ -455,7 +444,7 @@ def osm(location, **kwargs):
     :param ``url``: Custom OSM Server URL location
                (ex: http://nominatim.openstreetmap.org/search)
     """
-    return get(location, provider='osm', **kwargs)
+    pass
 
 
 def maxmind(location='me', **kwargs):
@@ -465,7 +454,7 @@ def maxmind(location='me', **kwargs):
     :param ``location``: (optional) if left blank will return your
                                 current IP address's location.
     """
-    return get(location, provider='maxmind', **kwargs)
+    pass
 
 
 def ipinfo(location='', **kwargs):
@@ -475,7 +464,7 @@ def ipinfo(location='', **kwargs):
     :param ``location``: (optional) if left blank will return your
                                 current IP address's location.
     """
-    return get(location, provider='ipinfo', **kwargs)
+    pass
 
 
 def freegeoip(location, **kwargs):
@@ -485,7 +474,7 @@ def freegeoip(location, **kwargs):
     :param ``location``: (optional) if left blank will return your
                                 current IP address's location.
     """
-    return get(location, provider='freegeoip', **kwargs)
+    pass
 
 
 def ip(location, **kwargs):
@@ -495,7 +484,7 @@ def ip(location, **kwargs):
     :param ``location``: (optional) if left blank will return your
                                 current IP address's location.
     """
-    return get(location, provider='ipinfo', **kwargs)
+    pass
 
 
 def canadapost(location, **kwargs):
@@ -507,7 +496,7 @@ def canadapost(location, **kwargs):
     :param ``country``: (default=ca) Geofenced query by country.
     :param ``maxRows``: (default=1) Max number of results to fetch
     """
-    return get(location, provider='canadapost', **kwargs)
+    pass
 
 
 def postal(location, **kwargs):
@@ -535,7 +524,7 @@ def geonames(location, **kwargs):
         > children
         > hierarchy
     """
-    return get(location, provider='geonames', **kwargs)
+    pass
 
 
 def mapzen(location, **kwargs):
@@ -544,7 +533,7 @@ def mapzen(location, **kwargs):
     :param ``location``: Your search location you want geocoded.
     :param ``maxRows``: (default=1) Max number of results to fetch
     """
-    return get(location, provider='mapzen', **kwargs)
+    pass
 
 
 def tamu(location, **kwargs):
@@ -562,7 +551,7 @@ def tamu(location, **kwargs):
     -------------
     https://geoservices.tamu.edu/Services/Geocode/WebService
     """
-    return get(location, provider='tamu', **kwargs)
+    pass
 
 
 def geocodefarm(location, **kwargs):
@@ -580,7 +569,7 @@ def geocodefarm(location, **kwargs):
     -------------
     https://geocode.farm/geocoding/free-api-documentation/
     """
-    return get(location, provider='geocodefarm', **kwargs)
+    pass
 
 
 def tgos(location, **kwargs):
@@ -598,7 +587,7 @@ def tgos(location, **kwargs):
     -------------
     http://api.tgos.nat.gov.tw/TGOS_MAP_API/Web/Default.aspx
     """
-    return get(location, provider='tgos', **kwargs)
+    pass
 
 
 def uscensus(location, **kwargs):
@@ -633,7 +622,7 @@ def uscensus(location, **kwargs):
     -------------
     https://geocoding.geo.census.gov/geocoder/Geocoding_Services_API.pdf
     """
-    return get(location, provider='uscensus', **kwargs)
+    pass
 
 
 def locationiq(location, **kwargs):
@@ -650,7 +639,7 @@ def locationiq(location, **kwargs):
     -------------
     https://locationiq.org/
     """
-    return get(location, provider='locationiq', **kwargs)
+    pass
 
 
 def gisgraphy(location, **kwargs):
@@ -658,4 +647,4 @@ def gisgraphy(location, **kwargs):
 
     :param ``location``: Your search location you want geocoded.
     """
-    return get(location, provider='gisgraphy', **kwargs)
+    pass
